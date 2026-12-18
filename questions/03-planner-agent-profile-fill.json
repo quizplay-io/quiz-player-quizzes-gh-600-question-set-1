@@ -1,0 +1,46 @@
+{
+    "id": "gh600-s1-03-planner-agent-profile-fill",
+    "type": "fill-blank",
+    "question": "You have a repository where architects want a planning-only custom agent. It must be stored as a repository agent profile, appear only in Copilot on GitHub (not in VS Code), and be able to read and search the codebase but never modify files.\n\nYou need to complete the agent profile in the exhibit.\n\nTo answer, select the appropriate option for each blank in the exhibit.",
+    "exhibits": [
+        {
+            "title": "Agent profile",
+            "type": "markdown",
+            "content": "File: `.github/agents/planner.[1]`\n\n```yaml\n---\nname: planner\ndescription: Produces a structured implementation plan and never changes code\ntarget: [2]\ntools: [3]\n---\nResearch the codebase, then output a plan with an overview, the approach, ordered steps, risks and items that are out of scope.\n```"
+        }
+    ],
+    "blanks": [
+        {
+            "id": "b1",
+            "label": "Value for [1]",
+            "options": [
+                "agent.md",
+                "instructions.md",
+                "prompt.md"
+            ],
+            "correctIndex": 0
+        },
+        {
+            "id": "b2",
+            "label": "Value for [2]",
+            "options": [
+                "vscode",
+                "github-copilot",
+                "*"
+            ],
+            "correctIndex": 1
+        },
+        {
+            "id": "b3",
+            "label": "Value for [3]",
+            "options": [
+                "[\"*\"]",
+                "[]",
+                "[\"read\", \"search\"]"
+            ],
+            "correctIndex": 2
+        }
+    ],
+    "explanation": "- **[1] `agent.md`** - Repository agent profiles are named `NAME.agent.md` and live in `.github/agents`. `.instructions.md` and `.prompt.md` are other Copilot customization files.\n- **[2] `github-copilot`** - `target` accepts `vscode` or `github-copilot`; if it is unset the agent is available in both environments.\n- **[3] `[\"read\", \"search\"]`** - A specific list enables only those tool aliases. Omitting `tools` or using `[\"*\"]` enables every tool, including `edit` and `execute`, and `[]` disables all tools, so the agent could not even read the code.\n\nThe Markdown body below the frontmatter (30,000 characters at most) is where the planner's structured output format is defined. Keeping planning separate from editing is what the `tools` list enforces.\n\n**Source:** [Custom agents configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration) · [Implementation planner](https://docs.github.com/en/copilot/tutorials/customization-library/custom-agents/implementation-planner)",
+    "category": "Prepare agent architecture and SDLC processes"
+}

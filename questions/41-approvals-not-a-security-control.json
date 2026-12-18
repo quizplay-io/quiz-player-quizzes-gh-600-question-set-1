@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-41-approvals-not-a-security-control",
+    "question": "You have a repository where a Copilot automation triages issues and is allowed to close them. Compliance now requires that no automation can ever close an issue. A teammate proposes setting the repository's automation level to Full control so that every closure is held for review.\n\nYou need to meet the requirement.\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Set the automation level to Full control, because held suggestions enforce a server-side boundary.",
+            "correct": false
+        },
+        {
+            "text": "Choose the tools the automation may use so that it has no tool that can close issues.",
+            "correct": true
+        },
+        {
+            "text": "Turn on Require approval for workflow runs so that closures need a reviewer's approval.",
+            "correct": false
+        },
+        {
+            "text": "Instruct the automation in its prompt to never close issues and keep the Cautious level.",
+            "correct": false
+        }
+    ],
+    "explanation": "Approvals are a workflow convenience, not a security control. They are not a server-side boundary, and an agent with permission to change issues can apply changes directly instead of proposing them, including through the REST and GraphQL APIs. The docs say to use repository and agent permissions, and for automations you choose exactly which tools they can use, so they can take only the actions the task requires. (Rationale, confidence and approvals for automations are in public preview.)\n\n**Why not the other options:**\n- **Full control** - It holds changes for review but does not stop the capability from existing.\n- **Prompt instruction** - A prompt is guidance rather than enforcement, and untrusted input can influence the agent.\n- **Require approval for workflow runs** - That setting controls whether Actions workflows run on Copilot's pushes; it has nothing to do with issue changes.\n\n**Source:** [About rationale, confidence, and approvals for issues](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automation-rationale-and-approvals) · [Risks and mitigations for GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)",
+    "category": "Implement guardrails and accountability"
+}

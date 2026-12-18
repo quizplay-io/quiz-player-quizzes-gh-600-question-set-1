@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-15-windows-agent-environment",
+    "question": "You have a repository for a Windows desktop application. You want Copilot cloud agent sessions on GitHub Actions to build and test it in a Windows environment. Security requires outbound network controls on the agent's environment.\n\nYou need to choose the runner configuration.\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Set runs-on to a macOS runner so that the built-in agent firewall remains available for the build.",
+            "correct": false
+        },
+        {
+            "text": "Use a Windows larger runner with Azure private networking, or a self-hosted Windows runner, and add your own network controls.",
+            "correct": true
+        },
+        {
+            "text": "Keep the Ubuntu runner and drop the Windows requirement, because the cloud agent cannot run on Windows at all.",
+            "correct": false
+        },
+        {
+            "text": "Set runs-on to the standard Windows runner and rely on the built-in agent firewall to restrict all outbound traffic.",
+            "correct": false
+        }
+    ],
+    "explanation": "The cloud agent works only on Ubuntu x64 and Windows 64-bit runners. Its integrated firewall is not compatible with Windows, so the docs recommend self-hosted runners, or larger GitHub-hosted runners with Azure private networking, where you can implement your own network controls. Set `runs-on` in `copilot-setup-steps.yml` to the label of those runners.\n\n**Why not the other options:**\n- **macOS runner** - macOS and other operating systems are not supported by the cloud agent.\n- **Standard Windows runner with the built-in firewall** - The firewall does not work on Windows, so the stated network requirement would not be met.\n- **Drop Windows** - Windows is supported, and the requirement can be met with the right runner.\n\n**Source:** [Configure the development environment for agents on GitHub Actions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment)",
+    "category": "Implement tool use and environment interaction"
+}

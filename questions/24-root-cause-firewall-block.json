@@ -1,0 +1,31 @@
+{
+    "id": "gh600-s1-24-root-cause-firewall-block",
+    "question": "You have a repository where the Copilot cloud agent opened a pull request but could not run the test suite. The exhibit shows the warning that Copilot added to the pull request body.\n\nYou need to classify the root cause and choose the best remedy.\n\nWhat should you conclude?\n\nSelect only one answer.",
+    "exhibits": [
+        {
+            "title": "Warning in the pull request body (abridged)",
+            "type": "markdown",
+            "content": "**Blocked by firewall rules**\n\n| Blocked address | Command |\n|---|---|\n| `pkgs.northharbor.example` | `npm ci` |\n\nAgent summary: dependencies could not be installed, so the test suite was not run."
+        }
+    ],
+    "options": [
+        {
+            "text": "A memory problem: a stale repository memory points at a retired registry, so delete the memory.",
+            "correct": false
+        },
+        {
+            "text": "A reasoning error: the agent picked an unsuitable package manager, so rewrite the issue to name the tool.",
+            "correct": false
+        },
+        {
+            "text": "A tool-use error: the agent passed wrong flags to npm, so deny the shell tool for the agent.",
+            "correct": false
+        },
+        {
+            "text": "An environment problem: the agent firewall blocked the registry, so add the host to the custom allowlist.",
+            "correct": true
+        }
+    ],
+    "explanation": "When the agent firewall blocks a request, Copilot adds a warning to the pull request body (or to a comment) that shows the blocked address and the command that tried to make the request. A command that is well formed but blocked from reaching its host is a context or environment problem, not a reasoning or tool-use mistake. The fix is to add the host to the organization or repository custom allowlist, or to preinstall the dependencies in the setup steps.\n\n**Why not the other options:**\n- **Reasoning error** - The command is the correct one for the project; the exhibit shows it was blocked, not mistaken.\n- **Tool-use error** - The warning shows a network block on the host, not malformed arguments; denying the shell tool would stop all work.\n- **Stale memory** - Nothing in the evidence points to memory; the block is reported by the firewall.\n\n**Source:** [Troubleshooting GitHub Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent) · [Customizing or disabling the firewall for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall)",
+    "category": "Perform evaluation, error analysis, and tuning"
+}

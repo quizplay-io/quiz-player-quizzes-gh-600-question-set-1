@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-07-steer-running-cloud-session",
+    "question": "You have a Copilot cloud agent session that is implementing an API change. In the session log you see the agent writing custom try/catch blocks in every endpoint, although the team has a shared ErrorHandler utility class.\n\nYou need to correct the agent's approach without discarding the work it has already done and without delaying delivery.\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Select Stop session, then assign the issue to Copilot again with a longer and more detailed description.",
+            "correct": false
+        },
+        {
+            "text": "Wait for the pull request to open, close it, and then ask for a new one in a comment that names ErrorHandler.",
+            "correct": false
+        },
+        {
+            "text": "Delete the session from the agents panel and start a new session with a rewritten, more specific prompt.",
+            "correct": false
+        },
+        {
+            "text": "Type a follow-up in the prompt box below the session log telling the agent to use the shared ErrorHandler.",
+            "correct": true
+        }
+    ],
+    "explanation": "You can redirect a running session without stopping it. Select the session, type the follow-up in the prompt box below the session log and press Enter; Copilot applies it after it finishes its current tool call. Each steering message consumes AI credits.\n\n**Why not the other options:**\n- **Stop and reassign** - Stopping ends the Actions run (commits already pushed are kept), and restarting wastes time instead of correcting course.\n- **Delete the session** - Cloud agent sessions can be archived but not deleted, and deleting would not preserve the work anyway.\n- **Close the pull request and ask again** - This discards the work and delays delivery; a comment or follow-up on the existing work is enough.\n\n**Source:** [Managing agent sessions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents)",
+    "category": "Prepare agent architecture and SDLC processes"
+}

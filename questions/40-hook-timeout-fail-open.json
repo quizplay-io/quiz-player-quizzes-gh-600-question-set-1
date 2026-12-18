@@ -1,0 +1,36 @@
+{
+    "id": "gh600-s1-40-hook-timeout-fail-open",
+    "question": "You have a repository with the hook configuration and log line in the exhibits. The `preToolUse` hook calls a policy service and is meant to deny `git push --force`. During a Copilot CLI session a force push was executed even though the policy service would have denied it. The log shows the hook timing out.\n\nYou need to explain what happened and choose the remedy.\n\nWhat should you conclude?\n\nSelect only one answer.",
+    "exhibits": [
+        {
+            "title": ".github/hooks/policy.json",
+            "type": "markdown",
+            "content": "```json\n{\n  \"version\": 1,\n  \"hooks\": {\n    \"preToolUse\": [\n      {\n        \"type\": \"command\",\n        \"bash\": \"./scripts/check-policy.sh\",\n        \"timeoutSec\": 5\n      }\n    ]\n  }\n}\n```"
+        },
+        {
+            "title": "Session output",
+            "type": "markdown",
+            "content": "```text\nHook command timed out after 5 seconds: ./scripts/check-policy.sh\ntool: bash   command: git push --force origin feature/rounding   -> executed\n```"
+        }
+    ],
+    "options": [
+        {
+            "text": "A non-zero exit from the script is treated as allow, so change the script to exit with code 2 to deny.",
+            "correct": false
+        },
+        {
+            "text": "In the cloud agent an ask decision is treated as allow, so change the hook to return deny instead.",
+            "correct": false
+        },
+        {
+            "text": "Command hook timeouts are fail-open, so the call proceeded; make the check fast and local.",
+            "correct": true
+        },
+        {
+            "text": "Hooks run asynchronously, so the tool call had already run before the script finished its check.",
+            "correct": false
+        }
+    ],
+    "explanation": "Command `preToolUse` hooks are fail-closed on crashes and non-zero exits (including exit 2), but timeouts are always fail-open: a timed-out hook surfaces a warning and the tool call proceeds through the normal permission flow. A hook that depends on a slow network call can therefore silently stop enforcing the policy. Make the decision fast and local (or raise `timeoutSec` appropriately), and keep a deny rule such as `--deny-tool` as a backstop.\n\n**Why not the other options:**\n- **Non-zero exit is allow** - It is the reverse: non-zero exits, including exit 2, deny the call for `preToolUse` command hooks.\n- **`ask` is allow** - Under the cloud agent `ask` is treated as `deny`, and the session here is Copilot CLI.\n- **Asynchronous hooks** - Hooks run synchronously and block agent execution.\n\n**Source:** [GitHub Copilot hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference)",
+    "category": "Implement guardrails and accountability"
+}

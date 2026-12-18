@@ -1,0 +1,46 @@
+{
+    "id": "gh600-s1-08-copilot-cli-actions-fill",
+    "type": "fill-blank",
+    "question": "You have a repository in an organization that allows Copilot CLI usage billed to the organization. A workflow must summarize the latest commit with Copilot CLI by using the built-in GITHUB_TOKEN. The job must follow least privilege, and Copilot may run only `git show` commands without prompting.\n\nYou need to complete the workflow in the exhibit.\n\nTo answer, select the appropriate option for each blank in the exhibit.",
+    "exhibits": [
+        {
+            "title": "summarize-commit.yml",
+            "type": "markdown",
+            "content": "```yaml\nname: summarize-commit\non: [push]\n\npermissions:\n  contents: [1]\n  copilot-requests: [2]\n\njobs:\n  copilot:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 2\n      - name: Install Copilot CLI\n        run: npm install -g @github/copilot\n      - name: Run Copilot\n        run: copilot -p \"Use git show HEAD to summarize this commit\" -s --allow-tool='[3]'\n        env:\n          GITHUB_TOKEN: ${{ github.token }}\n```"
+        }
+    ],
+    "blanks": [
+        {
+            "id": "b1",
+            "label": "Value for [1]",
+            "options": [
+                "write",
+                "read",
+                "none"
+            ],
+            "correctIndex": 1
+        },
+        {
+            "id": "b2",
+            "label": "Value for [2]",
+            "options": [
+                "read",
+                "none",
+                "write"
+            ],
+            "correctIndex": 2
+        },
+        {
+            "id": "b3",
+            "label": "Value for [3]",
+            "options": [
+                "shell",
+                "shell(git show:*)",
+                "write"
+            ],
+            "correctIndex": 1
+        }
+    ],
+    "explanation": "- **[1] `read`** - Checking out and running `git show` only needs read access to repository contents.\n- **[2] `write`** - The workflow must grant `copilot-requests: write` to make Copilot requests with `GITHUB_TOKEN`. Only `write` and `none` are supported values for this permission.\n- **[3] `shell(git show:*)`** - Non-interactive (`-p`) runs cannot show an approval prompt, so the tool must be pre-allowed; allowing only `git show` keeps it narrow. `shell` would allow every shell command and `write` would allow file edits.\n\nIn an organization-owned repository the usage is billed to the organization, and the \"Allow use of Copilot CLI billed to the organization\" policy must be enabled.\n\n**Source:** [Using Copilot CLI in GitHub Actions with GITHUB_TOKEN](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions)",
+    "category": "Implement tool use and environment interaction"
+}

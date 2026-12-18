@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-29-evidence-source-matching",
+    "type": "matching",
+    "question": "You are building an evaluation routine for agent runs in an organization that uses the Copilot cloud agent and GitHub Actions. Each question you need to answer is best served by a different evidence source.\n\nYou need to match each question to the evidence source that answers it best.\n\nTo answer, match each item on the left to the correct target on the right. Each target is used once.",
+    "sourceItems": [
+        "Reviewers want to know why the agent chose an approach and which tools it called.",
+        "Compliance wants every agent-initiated event together with the initiating user and the session ID.",
+        "A setup workflow fails with little detail, and you need verbose runner output.",
+        "The product team wants to record whether reviewers found an agent pull request helpful."
+    ],
+    "targetSlots": [
+        "Actions logs with step debug logging enabled",
+        "Thumbs up or down feedback on the pull request",
+        "Enterprise audit log filtered with actor:Copilot",
+        "The agent session log"
+    ],
+    "correctMapping": [
+        3,
+        2,
+        0,
+        1
+    ],
+    "explanation": "- **Session log** - Shows Copilot's internal reasoning and the tools it used to explore, change and validate.\n- **Audit log with `actor:Copilot`** - Agentic events carry `actor_is_agent`, `agent_session_id` and `user` (the person who initiated the event).\n- **Actions logs with debug logging** - Setting `ACTIONS_STEP_DEBUG` (or enabling debug logging on a re-run) makes step logs more verbose.\n- **Thumbs feedback** - The thumbs up and down buttons on Copilot's pull requests and comments record a qualitative rating, and a thumbs down can carry a reason.\n\n**Source:** [Managing agent sessions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents) · [Audit log events for agents](https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events) · [Enabling debug logging](https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging) · [Review output from GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output)",
+    "category": "Perform evaluation, error analysis, and tuning"
+}

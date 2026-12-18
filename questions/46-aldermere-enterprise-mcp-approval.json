@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-46-enterprise-mcp-approval",
+    "question": "Based on the case study, how should Aldermere make sure that only security-approved MCP servers run in Copilot clients and cloud sandboxes across the enterprise (requirement 3)?\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Turn off the MCP servers in Copilot policy, which blocks every server including approved ones.",
+            "correct": false
+        },
+        {
+            "text": "Set the registry policy to Registry only and publish a registry that lists every approved server and its tools.",
+            "correct": false
+        },
+        {
+            "text": "Define allowedMcpServers and deniedMcpServers in the enterprise managed settings file kept in .github-private.",
+            "correct": true
+        },
+        {
+            "text": "List the approved servers' tools in the tools array of each repository's MCP configuration file.",
+            "correct": false
+        }
+    ],
+    "explanation": "An enterprise allowlist and denylist control which MCP servers users can run in Copilot clients and cloud sandboxes without needing a private registry. They are defined in the enterprise's managed settings file, which most enterprises store in a `.github-private` repository, and match by name, server URL or command. Deny rules win, and built-in default servers are always allowed. Keep in mind that these lists apply to servers defined in user and repository settings but not to servers defined inside custom agent profiles.\n\n**Why not the other options:**\n- **Registry only** - It depends on a registry URL, which Aldermere has said it does not want to host.\n- **Per-repository `tools` arrays** - They limit the tools of one configured server in one repository; they do not decide which servers may run across the enterprise.\n- **Turn off the policy** - Removing MCP entirely does not meet the aim of allowing approved servers.\n\n**Note:** Managed-settings allow and deny lists don't apply to MCP servers defined inside custom agent profiles. Because Aldermere also uses org custom agents, review those agent profiles as part of the same approval process.\n\n**Source:** [Configuring an MCP server allowlist for your enterprise](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist) · [Enterprise managed settings](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings)",
+    "caseStudy": "scenarios/case_study_aldermere_payments.json",
+    "category": "Implement tool use and environment interaction"
+}

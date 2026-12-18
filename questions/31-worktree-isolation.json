@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-31-worktree-isolation",
+    "question": "You are a developer who wants to run two Copilot CLI sessions at the same time on different tasks in one local repository. The sessions must not edit the same working tree or overwrite each other's uncommitted changes.\n\nYou need to isolate the sessions.\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Start the second session with --continue so that it reuses the most recent session.",
+            "correct": false
+        },
+        {
+            "text": "Use /worktree in the second session to create and switch to a new Git worktree.",
+            "correct": true
+        },
+        {
+            "text": "Use /new in the second session, which starts a fresh conversation in the same working directory.",
+            "correct": false
+        },
+        {
+            "text": "Add the repository with --add-dir to the second session so that it gets its own copy.",
+            "correct": false
+        }
+    ],
+    "explanation": "`/worktree` creates a new Git worktree and switches to it, leaving uncommitted changes behind in the current one, and the same isolation is available by starting a session with `--worktree`. Each session then edits its own working tree on its own branch, which is what allows parallel sessions to avoid overwriting each other.\n\n**Why not the other options:**\n- **/new** - It starts a new conversation but keeps the same working directory unless you use `/new worktree`.\n- **--continue** - It resumes the most recent session for the repository and branch, so both would share one session.\n- **--add-dir** - It grants file access to a directory; it does not copy or isolate the repository.\n\n**Source:** [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)",
+    "category": "Orchestrate multi-agent coordination"
+}

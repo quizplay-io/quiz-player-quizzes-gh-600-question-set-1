@@ -1,0 +1,21 @@
+{
+    "id": "gh600-s1-17-validate-mcp-config-order",
+    "type": "ordering",
+    "question": "You have saved a new MCP server configuration in a repository's Copilot settings and want to confirm that the Copilot cloud agent can start the server and see its tools.\n\nYou need to follow the documented validation procedure.\n\nMove the appropriate actions to the answer area and arrange them in the correct order.",
+    "items": [
+        "Open the pull request that Copilot creates and wait for the \"Copilot started work\" event.",
+        "Expand the Start MCP Servers step and check that the server's tools are listed.",
+        "Save the MCP configuration in the repository's Copilot MCP servers settings.",
+        "Click View session, then open the Copilot section from the ellipsis menu in the log viewer.",
+        "Create an issue and assign it to Copilot."
+    ],
+    "correctOrder": [
+        "Save the MCP configuration in the repository's Copilot MCP servers settings.",
+        "Create an issue and assign it to Copilot.",
+        "Open the pull request that Copilot creates and wait for the \"Copilot started work\" event.",
+        "Click View session, then open the Copilot section from the ellipsis menu in the log viewer.",
+        "Expand the Start MCP Servers step and check that the server's tools are listed."
+    ],
+    "explanation": "1. **Save the configuration** - Saving validates the syntax of the JSON.\n2. **Assign an issue to Copilot** - A real session is the test; Copilot reacts and opens a pull request.\n3. **Wait for \"Copilot started work\"** - The timeline event confirms the session started and exposes the session link.\n4. **View session and open the Copilot section** - The ellipsis menu in the log viewer lists the Copilot log sections.\n5. **Expand Start MCP Servers** - If the servers started successfully, their tools are listed at the bottom of the logs.\n\nIf the server needs dependencies the runner lacks (for example `uv` or `pipx`), add them in `copilot-setup-steps.yml`.\n\n**Source:** [Configure MCP servers for your repository](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers)",
+    "category": "Implement tool use and environment interaction"
+}

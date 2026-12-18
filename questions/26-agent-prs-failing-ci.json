@@ -1,0 +1,31 @@
+{
+    "id": "gh600-s1-26-agent-prs-failing-ci",
+    "question": "You have a repository where four of the last five Copilot cloud agent pull requests failed CI on lint errors. The abridged session log of one of them is in the exhibit. The repository has no custom instructions.\n\nYou need the most direct change that makes the agent validate its work before it pushes.\n\nWhat should you do?\n\nSelect only one answer.",
+    "exhibits": [
+        {
+            "title": "Session log (abridged)",
+            "type": "markdown",
+            "content": "```text\nview   src/billing/totals.ts\nedit   src/billing/totals.ts\nedit   tests/invoice/totals.test.ts\ncommit \"Round invoice totals to two decimals\"\nfinal  Pull request opened. Changes complete.\n```"
+        }
+    ],
+    "options": [
+        {
+            "text": "Set the repository's agent sessions to run on larger runners so that checks finish sooner.",
+            "correct": false
+        },
+        {
+            "text": "Add the build, test and lint commands to .github/copilot-instructions.md.",
+            "correct": true
+        },
+        {
+            "text": "Turn on Allow Actions workflows to run automatically when Copilot pushes.",
+            "correct": false
+        },
+        {
+            "text": "Disable the built-in code scanning validation tools so that the agent has fewer steps to run.",
+            "correct": false
+        }
+    ],
+    "explanation": "The log shows the agent edited files and pushed without ever running the linter or tests, although it has its own ephemeral environment where it can run them. The docs say it is most likely to validate its work when given clear instructions, and the best way is a `.github/copilot-instructions.md` file describing how to build, test and validate changes.\n\n**Why not the other options:**\n- **Larger runners** - They add CPU and memory; they do not tell the agent to run the linter.\n- **Disable validation tools** - Those tools check security, not lint, and turning them off removes a signal.\n- **Run workflows automatically** - It only controls when CI runs on Copilot's pushes and the docs warn it can expose unreviewed code to secrets; it would make failures appear sooner, not prevent them.\n\n**Source:** [Troubleshooting GitHub Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent) · [Best practices for using GitHub Copilot to work on tasks](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results)",
+    "category": "Perform evaluation, error analysis, and tuning"
+}

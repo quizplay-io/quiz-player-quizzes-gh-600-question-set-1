@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-36-agent-sessions-view",
+    "question": "You are an enterprise owner. Security wants one place where they can see the Copilot agent sessions currently in progress in a specific repository and who started them.\n\nYou need to provide this view.\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Open AI Controls and use the Agent sessions view with the repository and status filters.",
+            "correct": true
+        },
+        {
+            "text": "Search the enterprise audit log for action:copilot, which lists every agent session and its status.",
+            "correct": false
+        },
+        {
+            "text": "Ask each repository administrator to export Actions workflow runs and filter for Copilot.",
+            "correct": false
+        },
+        {
+            "text": "Open the Copilot usage metrics dashboard and filter by repository to see running sessions.",
+            "correct": false
+        }
+    ],
+    "explanation": "The \"Agent sessions\" section of the enterprise's AI Controls lists active and recent agent sessions. Its filters include `agent`, `organization`, `repository`, `status` (for example `status:in_progress`), `timeframe` and `user`, so security can combine `repository` and `status` and read the initiating user.\n\n**Why not the other options:**\n- **`action:copilot` in the audit log** - That term shows events related to the Copilot plan; agent activity uses `actor:Copilot` and is an event record, not a live session view.\n- **Usage metrics dashboard** - It reports adoption and usage, not session status.\n- **Exported Actions runs** - Sessions in cloud sandboxes are not Actions runs, and this is a manual, per-repository process.\n\n**Source:** [Monitoring agentic activity in your enterprise](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/monitor-agentic-activity) · [Available filters for agent sessions](https://docs.github.com/en/copilot/reference/enterprise-administrators/agent-session-filters)",
+    "category": "Orchestrate multi-agent coordination"
+}

@@ -1,0 +1,32 @@
+{
+    "id": "gh600-s1-10-enterprise-allowlist-evaluation",
+    "type": "multi",
+    "question": "You have an enterprise that stores the managed settings file shown in the exhibit in its `.github-private` repository. The **MCP servers in Copilot** policy is enabled.\n\nYou need to identify which two statements about the effective policy are true.\n\nWhich two statements are true?\n\nEach correct answer presents part of the solution. Select two.",
+    "exhibits": [
+        {
+            "title": "managed-settings.json",
+            "type": "markdown",
+            "content": "```json\n{\n  \"allowedMcpServers\": [\n    { \"serverUrl\": \"https://mcp.tickets.example/*\" },\n    { \"serverCommand\": [\"npx\", \"@playwright/mcp@latest\"] }\n  ],\n  \"deniedMcpServers\": [\n    { \"serverCommand\": [\"npx\", \"-y\", \"@modelcontextprotocol/server-filesystem\", \"/\"] }\n  ]\n}\n```"
+        }
+    ],
+    "options": [
+        {
+            "text": "A server whose command contains an unresolved `${API_TOKEN}` variable runs if it otherwise matches an allowlist entry.",
+            "correct": false
+        },
+        {
+            "text": "The built-in GitHub MCP server remains available even though no entry names it.",
+            "correct": true
+        },
+        {
+            "text": "A local server started with `uvx markitdown-mcp` is blocked because it matches no allowlist entry.",
+            "correct": true
+        },
+        {
+            "text": "Adding a matching allowlist entry would let the filesystem server rooted at `/` run despite the deny entry.",
+            "correct": false
+        }
+    ],
+    "explanation": "Clients evaluate MCP servers in this order: built-in default servers are always allowed; a server matching `deniedMcpServers` is blocked; if `allowedMcpServers` is present, a server matching no entry is blocked; a server with an unresolved variable in its URL or command is blocked.\n\n**Why not the other options:**\n- **Allowlist entry overrides the deny** - Deny rules take precedence, so a denied server is blocked whatever the allowlist says.\n- **Unresolved `${API_TOKEN}`** - The client cannot verify such a server, so it is blocked even when it otherwise matches.\n\nThese lists apply to servers defined in user and repository settings; they do not apply to servers defined inside custom agent profiles.\n\n**Source:** [Configuring an MCP server allowlist for your enterprise](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist)",
+    "category": "Implement tool use and environment interaction"
+}

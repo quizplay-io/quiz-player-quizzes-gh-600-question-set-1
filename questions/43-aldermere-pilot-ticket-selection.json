@@ -1,0 +1,26 @@
+{
+    "id": "gh600-s1-43-pilot-ticket-selection",
+    "type": "multi",
+    "question": "Based on the case study, the `ledger-service` and `merchant-portal` leads propose four tickets for the next cloud agent pilot round. Tickets:\n\n- **A:** Add unit tests for the date-formatting helpers in `merchant-portal`. The ticket lists acceptance criteria and the files to change.\n- **B:** Rework the card-token signing flow in `payments-api`.\n- **C:** Fix broken links and outdated screenshots in the developer documentation.\n- **D:** Make the ledger faster.\n\nYou need to choose the two tickets that are best suited to the agent.\n\nWhich two tickets should you assign to the agent?\n\nEach correct answer presents part of the solution. Select two.",
+    "options": [
+        {
+            "text": "Ticket A: add unit tests for the date-formatting helpers",
+            "correct": true
+        },
+        {
+            "text": "Ticket C: fix broken links and screenshots in the docs",
+            "correct": true
+        },
+        {
+            "text": "Ticket B: rework the card-token signing flow",
+            "correct": false
+        },
+        {
+            "text": "Ticket D: make the ledger faster",
+            "correct": false
+        }
+    ],
+    "explanation": "The docs recommend giving Copilot clear, well-scoped tasks, and suggest starting with work such as improving test coverage or updating documentation. Ticket A has acceptance criteria and file hints, and ticket C is low-risk documentation work.\n\n**Why not the other options:**\n- **Ticket B** - Tasks involving security, personally identifiable information or authentication repercussions are listed among sensitive tasks that people should keep.\n- **Ticket D** - It is ambiguous and open-ended, with no success criteria; the docs list such tasks as better handled by a person.\n\n**Source:** [Best practices for using GitHub Copilot to work on tasks](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results)",
+    "caseStudy": "scenarios/case_study_aldermere_payments.json",
+    "category": "Prepare agent architecture and SDLC processes"
+}

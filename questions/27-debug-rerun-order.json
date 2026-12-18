@@ -1,0 +1,21 @@
+{
+    "id": "gh600-s1-27-debug-rerun-order",
+    "type": "ordering",
+    "question": "You have a workflow run in which the `copilot-setup-steps` job failed with very little detail in the log. You want verbose output without changing repository secrets or variables.\n\nYou need to re-run only the failed jobs with extra diagnostics and then examine the runner's own logs.\n\nMove the appropriate actions to the answer area and arrange them in the correct order.",
+    "items": [
+        "Download the log archive and inspect the runner-diagnostic-logs folder.",
+        "Select Enable debug logging.",
+        "Open the failed workflow run on the repository's Actions tab.",
+        "Click Re-run jobs.",
+        "Open the Re-run jobs menu and choose Re-run failed jobs."
+    ],
+    "correctOrder": [
+        "Open the failed workflow run on the repository's Actions tab.",
+        "Open the Re-run jobs menu and choose Re-run failed jobs.",
+        "Select Enable debug logging.",
+        "Click Re-run jobs.",
+        "Download the log archive and inspect the runner-diagnostic-logs folder."
+    ],
+    "explanation": "1. **Open the failed run** - Re-run options are on the run's page.\n2. **Re-run failed jobs** - This re-runs only the failed jobs (and the jobs that depend on them); it uses the privileges of the actor who originally triggered the run.\n3. **Enable debug logging** - Anyone who can run the workflow can turn on runner diagnostic logging and step debug logging for a re-run, so no secret is needed.\n4. **Re-run jobs** - Confirms the re-run with debug logging.\n5. **Download the archive** - The runner diagnostic logs are in the `runner-diagnostic-logs` folder of the log archive.\n\n**Source:** [Re-running workflows and jobs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs) · [Enabling debug logging](https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging)",
+    "category": "Perform evaluation, error analysis, and tuning"
+}

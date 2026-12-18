@@ -1,0 +1,31 @@
+{
+    "id": "gh600-s1-38-job-permissions-replace",
+    "question": "You have a private repository with the workflow in the exhibit. It runs on a pull request opened from a branch in the same repository. The `actions/checkout` step fails because the token cannot read the repository, although the workflow sets `contents: read` at the top level.\n\nYou need to fix the failure while keeping least privilege.\n\nWhat should you do?\n\nSelect only one answer.",
+    "exhibits": [
+        {
+            "title": "label-agent-prs.yml",
+            "type": "markdown",
+            "content": "```yaml\nname: label-agent-prs\non:\n  pull_request:\n\npermissions:\n  contents: read\n\njobs:\n  label:\n    runs-on: ubuntu-latest\n    permissions:\n      pull-requests: write\n    steps:\n      - uses: actions/checkout@v4\n      - run: ./scripts/label-agent-prs.sh\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n```"
+        }
+    ],
+    "options": [
+        {
+            "text": "Add `contents: read` to the job's permissions block, because listing any job permission sets the rest to none.",
+            "correct": true
+        },
+        {
+            "text": "Add `id-token: write` to the job, because checkout of a private repository requires an OIDC token.",
+            "correct": false
+        },
+        {
+            "text": "Remove the top-level permissions block so the organization default applies to the job instead.",
+            "correct": false
+        },
+        {
+            "text": "Change the job's `pull-requests: write` to `write-all` so that it inherits the contents permission as well.",
+            "correct": false
+        }
+    ],
+    "explanation": "The `permissions` key can be set at workflow or job level. When you specify access for any permission in a block, every permission you do not list is set to `none`. The job-level block lists only `pull-requests`, so for that job `contents` is `none` and checkout fails. Adding `contents: read` to the job grants exactly what is missing.\n\n**Why not the other options:**\n- **Remove the top-level block** - It would not fix the job's own block, and it would widen access to whatever the organization default allows.\n- **`id-token: write`** - That permission only lets the job request an OIDC token and has no bearing on repository checkout.\n- **`write-all`** - It breaks least privilege by granting every permission when only `contents: read` is missing.\n\n**Source:** [Workflow syntax for GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [Use GITHUB_TOKEN for authentication in workflows](https://docs.github.com/en/actions/tutorials/authenticate-with-github_token)",
+    "category": "Implement guardrails and accountability"
+}

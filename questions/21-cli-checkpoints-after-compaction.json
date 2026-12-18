@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-21-cli-checkpoints-after-compaction",
+    "question": "You are in a long Copilot CLI session that has gone through several automatic compactions. Copilot now proposes an approach that contradicts a decision you made early in the session.\n\nYou need to check which earlier work was preserved in the compaction summaries before you decide how to continue.\n\nWhich command should you use?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "/context, which shows the token usage of the current session by category.",
+            "correct": false
+        },
+        {
+            "text": "/session checkpoints, which lists the saved checkpoint summaries.",
+            "correct": true
+        },
+        {
+            "text": "/resume, which switches to a different session from a list.",
+            "correct": false
+        },
+        {
+            "text": "/compact, which compacts the conversation again to refresh the summary.",
+            "correct": false
+        }
+    ],
+    "explanation": "Compaction replaces old history with a structured summary, and a checkpoint is a saved compaction summary. In the CLI, `/session checkpoints` lists every checkpoint by number and title, and `/session checkpoints N` shows the full content of one, which is how you verify what was kept. Compaction is lossy, so minor decisions made early may not survive; you can also start a fresh session if too much context is being lost.\n\n**Why not the other options:**\n- **/context** - It shows how the context window is being used; it does not show what a summary kept.\n- **/compact** - It summarizes again and cannot be reversed, so it would lose more detail.\n- **/resume** - It switches sessions; it does not reveal compaction history.\n\n**Source:** [Managing context for GitHub Copilot](https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management)",
+    "category": "Manage memory, state, and execution"
+}

@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-02-well-scoped-issue",
+    "question": "You have a private repository where the Copilot cloud agent is enabled. A product owner will assign one of the issues below to Copilot, and Copilot will treat the issue text as its prompt.\n\nYou need to choose the issue that is most likely to produce a mergeable pull request on the first attempt.\n\nWhich issue should you assign?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Title: Round invoice totals. Body: Totals show three decimals when a discount applies; expected output is two. Add unit tests in tests/invoice and change only src/billing/totals.ts.",
+            "correct": true
+        },
+        {
+            "text": "Title: Billing improvements. Body: Review the billing module and make whatever improvements you think are most valuable to the business, including refactoring anything that looks risky or slow.",
+            "correct": false
+        },
+        {
+            "text": "Title: Fix invoices. Body: Invoices look wrong sometimes and it is urgent, so please sort it out the same way as the last bug we had, and tell me when the pull request is ready.",
+            "correct": false
+        },
+        {
+            "text": "Title: Invoice bug. Body: Something in the totals code is off. Use your best judgment about which files, tests and approach are right, and fix anything else you notice on the way.",
+            "correct": false
+        }
+    ],
+    "explanation": "A well-scoped task has a clear description of the problem, acceptance criteria that say what a good solution looks like (for example, whether unit tests are required) and directions about which files should change. The docs suggest treating the issue as a prompt and asking whether it would work as one.\n\n**Why not the other options:**\n- **Billing improvements** - Open-ended and ambiguous; the docs list ambiguous tasks as better kept for people.\n- **Fix invoices** - It gives no reproducible problem or acceptance criteria and refers to context the agent cannot see.\n- **Invoice bug** - It hands every scoping decision (files, tests, approach) back to the agent.\n\n**Source:** [Best practices for using GitHub Copilot to work on tasks](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results)",
+    "category": "Prepare agent architecture and SDLC processes"
+}

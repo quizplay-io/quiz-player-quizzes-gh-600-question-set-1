@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-09-code-review-readonly-hint",
+    "question": "You have a repository where Copilot cloud agent and Copilot code review share one repository-level MCP configuration for an internal ticket server. The cloud agent calls the server's `get_ticket` tool successfully, but Copilot code review never uses that tool.\n\nYou need to identify the most likely cause.\n\nWhat is the most likely cause?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Code review supports only MCP resources and prompts, so it skips a server that exposes tools.",
+            "correct": false
+        },
+        {
+            "text": "The tool's annotations in the server's tools/list response do not set readOnlyHint to true.",
+            "correct": true
+        },
+        {
+            "text": "Code review only accepts servers whose type is sse, and this server is configured with type http.",
+            "correct": false
+        },
+        {
+            "text": "The secret for the server is named without the COPILOT_MCP_ prefix, so code review cannot start the server.",
+            "correct": false
+        }
+    ],
+    "explanation": "Copilot code review uses only MCP tools that declare `annotations.readOnlyHint: true` in the server's `tools/list` response. Tools where the annotation is missing or `false` are excluded, even though the same server works for the cloud agent. Code review can also have MCP tool use disabled separately in repository settings.\n\n**Why not the other options:**\n- **Only resources and prompts** - It is the reverse: both the cloud agent and code review support MCP tools, not resources or prompts.\n- **Missing COPILOT_MCP_ prefix** - That would break authentication for the cloud agent as well, and the cloud agent works.\n- **Type must be sse** - The docs accept `local`, `stdio`, `http` and `sse` for the shared configuration; there is no sse-only rule for code review.\n\n**Source:** [Configure MCP servers for your repository](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers)",
+    "category": "Implement tool use and environment interaction"
+}

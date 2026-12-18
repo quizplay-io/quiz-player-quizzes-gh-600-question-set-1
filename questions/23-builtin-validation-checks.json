@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-23-builtin-validation-checks",
+    "type": "multi",
+    "question": "You have an organization without GitHub Advanced Security licenses. It plans to let the Copilot cloud agent open pull requests, and security asks which automated checks the agent runs on its own code changes.\n\nYou need to identify the two checks that are part of the agent's built-in validation.\n\nWhich two checks should you identify?\n\nEach correct answer presents part of the solution. Select two.",
+    "options": [
+        {
+            "text": "A dynamic application security test against a preview deployment of the change.",
+            "correct": false
+        },
+        {
+            "text": "A license-compliance review of every transitive dependency in the lockfile.",
+            "correct": false
+        },
+        {
+            "text": "A check of newly introduced dependencies against the GitHub Advisory Database.",
+            "correct": true
+        },
+        {
+            "text": "CodeQL analysis to identify code security issues.",
+            "correct": true
+        }
+    ],
+    "explanation": "The cloud agent's security validation uses CodeQL to find code security issues, checks newly introduced dependencies against the Advisory Database (malware advisories and High or Critical CVSS vulnerabilities), and runs secret scanning for keys and tokens. None of it requires a GitHub Advanced Security license, and repository admins can switch individual tools off. Results can be reviewed in the session log.\n\n**Why not the other options:**\n- **Dynamic application security test** - The agent does not deploy previews or run DAST as part of validation.\n- **License-compliance review** - The advisory check looks at newly added dependencies for malware and serious vulnerabilities, not licenses.\n\n**Source:** [Risks and mitigations for GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)",
+    "category": "Perform evaluation, error analysis, and tuning"
+}

@@ -1,0 +1,46 @@
+{
+    "id": "gh600-s1-37-oidc-deploy-permissions-fill",
+    "type": "fill-blank",
+    "question": "You have a workflow that deploys the output of an agent-authored pull request to Azure after merge. The job must authenticate with OpenID Connect so that no long-lived cloud credential is stored in GitHub, and the workflow token must follow least privilege.\n\nYou need to complete the workflow in the exhibit.\n\nTo answer, select the appropriate option for each blank in the exhibit.",
+    "exhibits": [
+        {
+            "title": "deploy.yml",
+            "type": "markdown",
+            "content": "```yaml\nname: deploy\non:\n  push:\n    branches: [main]\n\npermissions:\n  contents: [1]\n  id-token: [2]\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: [3]\n        with:\n          client-id: ${{ secrets.AZURE_CLIENT_ID }}\n          tenant-id: ${{ secrets.AZURE_TENANT_ID }}\n          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}\n```"
+        }
+    ],
+    "blanks": [
+        {
+            "id": "b1",
+            "label": "Value for [1]",
+            "options": [
+                "write",
+                "none",
+                "read"
+            ],
+            "correctIndex": 2
+        },
+        {
+            "id": "b2",
+            "label": "Value for [2]",
+            "options": [
+                "write",
+                "read",
+                "none"
+            ],
+            "correctIndex": 0
+        },
+        {
+            "id": "b3",
+            "label": "Value for [3]",
+            "options": [
+                "actions/upload-artifact@v4",
+                "azure/login@v2",
+                "actions/cache@v4"
+            ],
+            "correctIndex": 1
+        }
+    ],
+    "explanation": "- **[1] `read`** - `actions/checkout` needs `contents: read`. Because specifying any permission sets every unspecified one to `none`, `contents` must be listed explicitly.\n- **[2] `write`** - `id-token: write` is required to request the OIDC JWT. It does not grant write access to any resource; it only lets the job fetch the token.\n- **[3] `azure/login@v2`** - OIDC needs two workflow changes: add the permission, then use the cloud provider's official action to exchange the JWT for a short-lived cloud access token.\n\n**Source:** [Configuring OpenID Connect in cloud providers](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers) · [OpenID Connect reference](https://docs.github.com/en/actions/reference/security/oidc)",
+    "category": "Implement guardrails and accountability"
+}

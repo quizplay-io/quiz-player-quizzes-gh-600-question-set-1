@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-11-cli-tool-controls-matching",
+    "type": "matching",
+    "question": "You are preparing restricted Copilot CLI sessions for a build agent. Copilot CLI has options that restrict which tools the model can choose from and options that allow or deny permission for specific tools.\n\nYou need to match each requirement to the option that meets it.\n\nTo answer, match each item on the left to the correct target on the right. Each target is used once.",
+    "sourceItems": [
+        "Hide only `web_fetch` and `web_search` from the model's choices for the session.",
+        "Expose only `bash`, `edit` and `view` to the model; everything else is unavailable.",
+        "Let the model run `git commit` without prompting for approval.",
+        "Make sure `git push` can never run, even if `--allow-all` is used later."
+    ],
+    "targetSlots": [
+        "--deny-tool",
+        "--excluded-tools",
+        "--allow-tool",
+        "--available-tools"
+    ],
+    "correctMapping": [
+        1,
+        3,
+        2,
+        0
+    ],
+    "explanation": "- **`--excluded-tools`** disables only the listed tools, so the model is not even aware of them.\n- **`--available-tools`** disables every tool except the ones listed.\n- **`--allow-tool`** lets the model use a tool (or a subcommand pattern such as `shell(git commit)`) without prompting.\n- **`--deny-tool`** blocks a tool completely, and deny rules always take precedence over allow rules, even with `--allow-all` or a saved approval.\n\nThe first pair restrict what the model can choose; the second pair control permission for tools it can choose.\n\n**Source:** [Allowing and denying tool use](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools)",
+    "category": "Implement tool use and environment interaction"
+}

@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-42-disable-bypass-permissions",
+    "question": "You have an enterprise where developers use Copilot CLI and VS Code agent sessions. Security wants to make sure that nobody can switch a session to allow-all (YOLO) mode, while ordinary per-tool permissions keep working.\n\nYou need to enforce this centrally.\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Add a rule to .github/copilot-instructions.md that tells the model never to request allow-all.",
+            "correct": false
+        },
+        {
+            "text": "Remove the shell tool from every custom agent profile in the organization.",
+            "correct": false
+        },
+        {
+            "text": "Add --yolo and --allow-all to the deniedMcpServers list in the managed settings file.",
+            "correct": false
+        },
+        {
+            "text": "Set permissions.disableBypassPermissionsMode to \"disable\" in the enterprise managed settings.",
+            "correct": true
+        }
+    ],
+    "explanation": "Enterprise managed settings include `permissions.disableBypassPermissionsMode`, which disables bypass or YOLO-style allow-all behavior. It is supported for Copilot CLI, VS Code and other clients, so it is enforced in the client rather than by a request to the model. Note that the granular `permissions.deny`, `ask` and `allow` keys and this key are not supported for cloud agent sessions that run on GitHub Actions.\n\n**Why not the other options:**\n- **Custom instructions** - Instructions are guidance to the model; a developer can still start allow-all mode.\n- **`deniedMcpServers`** - That list blocks MCP servers; it does not accept CLI flags.\n- **Remove the shell tool from agents** - This narrows custom agents only and does not stop a user from enabling allow-all in a CLI session.\n\n**Source:** [Enterprise managed settings](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings)",
+    "category": "Implement guardrails and accountability"
+}

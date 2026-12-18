@@ -1,0 +1,36 @@
+{
+    "id": "gh600-s1-32-agent-workflow-concurrency-fill",
+    "type": "fill-blank",
+    "question": "You have a workflow that runs an agent which commits documentation updates to the branch that triggered it. Runs for the same branch must never overlap, and a run that is already in progress must be allowed to finish so that it does not leave partial commits.\n\nYou need to complete the `concurrency` block in the exhibit.\n\nTo answer, select the appropriate option for each blank in the exhibit.",
+    "exhibits": [
+        {
+            "title": "docs-agent.yml (excerpt)",
+            "type": "markdown",
+            "content": "```yaml\non:\n  push:\n    branches: [\"**\"]\n\nconcurrency:\n  group: docs-agent-${{ [1] }}\n  cancel-in-progress: [2]\n```"
+        }
+    ],
+    "blanks": [
+        {
+            "id": "b1",
+            "label": "Value for [1]",
+            "options": [
+                "github.run_id",
+                "github.ref",
+                "github.sha"
+            ],
+            "correctIndex": 1
+        },
+        {
+            "id": "b2",
+            "label": "Value for [2]",
+            "options": [
+                "true",
+                "false",
+                "${{ github.ref == 'refs/heads/main' }}"
+            ],
+            "correctIndex": 1
+        }
+    ],
+    "explanation": "- **[1] `github.ref`** - Runs share a concurrency group only when the group string is identical. `github.ref` makes the group per branch, so runs for the same branch serialize. `github.run_id` and `github.sha` are unique for every run or commit, so no two runs would ever share a group.\n- **[2] `false`** - With `cancel-in-progress: true`, a new run cancels a run that is already in progress. With `false` the running job finishes, and a newer run waits as pending (a newer pending run replaces an older pending one).\n\nConcurrency groups prevent simultaneous runs that could conflict, such as two agents committing to one branch.\n\n**Source:** [Workflow syntax for GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [Control the concurrency of workflows and jobs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)",
+    "category": "Orchestrate multi-agent coordination"
+}

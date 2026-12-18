@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-44-large-ticket-plan-first",
+    "question": "Based on the case study, how should Aldermere give a tech lead the chance to agree the approach for a large `ledger-service` ticket before any code is written, without slowing down small tickets?\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Run every ledger ticket in Autopilot with allow-all permissions so that the plan is approved by the model itself.",
+            "correct": false
+        },
+        {
+            "text": "Require a person to approve every tool call in every session so that nothing runs before the lead agrees to the approach.",
+            "correct": false
+        },
+        {
+            "text": "Assign every ledger ticket to Copilot by issue and have the tech lead reject the approach later, during pull request review.",
+            "correct": false
+        },
+        {
+            "text": "Plan first for large tickets, opening a pull request only after the lead approves; assign small tickets directly.",
+            "correct": true
+        }
+    ],
+    "explanation": "Copilot on GitHub lets you research a repository, create a plan and refine it before it makes changes. You then iterate on a branch, review the diff and create the pull request only when satisfied; sessions do not create pull requests automatically. Small, well-scoped tickets can be assigned directly, which keeps routine work moving (requirements 8 and 9).\n\n**Why not the other options:**\n- **Reject in pull request review** - The code already exists by then, so the approach was not agreed beforehand.\n- **Autopilot with allow-all** - No human approves the plan, and Autopilot does not substitute for review; broad permissions add risk.\n- **Approve every tool call** - It would slow every ticket, including small ones, against the delivery requirement.\n\n**Source:** [Research, plan, and iterate on code changes with Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate) · [Best practices for using GitHub Copilot to work on tasks](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results)",
+    "caseStudy": "scenarios/case_study_aldermere_payments.json",
+    "category": "Prepare agent architecture and SDLC processes"
+}

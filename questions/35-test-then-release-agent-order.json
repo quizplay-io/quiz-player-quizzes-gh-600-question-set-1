@@ -1,0 +1,21 @@
+{
+    "id": "gh600-s1-35-test-then-release-agent-order",
+    "type": "ordering",
+    "question": "You maintain organization-level custom agents in the organization's `.github-private` repository. You want to test a new agent privately and then make it available to every member of the organization without disrupting other agents.\n\nYou need to follow the documented test-and-release procedure.\n\nMove the appropriate actions to the answer area and arrange them in the correct order.",
+    "items": [
+        "Review the session results and iterate on the profile until you are satisfied.",
+        "Add the agent profile to the .github/agents directory of the .github-private repository.",
+        "Move the profile from .github/agents into the root agents directory and merge the change.",
+        "Merge the profile into the default branch of .github-private.",
+        "Start a task on the agents tab, select the .github-private repository, choose the test agent and send a prompt."
+    ],
+    "correctOrder": [
+        "Add the agent profile to the .github/agents directory of the .github-private repository.",
+        "Merge the profile into the default branch of .github-private.",
+        "Start a task on the agents tab, select the .github-private repository, choose the test agent and send a prompt.",
+        "Review the session results and iterate on the profile until you are satisfied.",
+        "Move the profile from .github/agents into the root agents directory and merge the change."
+    ],
+    "explanation": "1. **Add to `.github/agents`** - Agents in this directory are available only to people with access to `.github-private`, and only for tasks started in that repository.\n2. **Merge to the default branch** - The test agent becomes selectable.\n3. **Start a task** - On the agents tab, pick the `.github-private` repository and select the agent from the dropdown.\n4. **Review and iterate** - Use the session details from Recent sessions to refine the profile.\n5. **Move to `agents/` and merge** - Changing the profile's location is what releases it to everyone in the organization or enterprise.\n\n**Source:** [Testing and releasing custom agents in your organization or enterprise](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/test-custom-agents)",
+    "category": "Orchestrate multi-agent coordination"
+}

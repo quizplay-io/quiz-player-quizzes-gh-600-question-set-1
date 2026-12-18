@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-20-memory-vs-custom-instructions",
+    "question": "You have a repository where Copilot Memory is enabled. An earlier session stored a repository fact saying that `make lint` must run before every commit. Copilot still skips the step in some sessions, and the team needs the rule applied consistently.\n\nYou need to make the behavior reliable.\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Raise the repository-fact expiry period to 180 days so the memory is never forgotten.",
+            "correct": false
+        },
+        {
+            "text": "Ask Copilot in each session to remember the rule again so that it is upvoted more often.",
+            "correct": false
+        },
+        {
+            "text": "Add the rule to .github/copilot-instructions.md so it is supplied as an explicit instruction.",
+            "correct": true
+        },
+        {
+            "text": "Delete the memory and rely on Copilot to relearn the rule from future pull requests.",
+            "correct": false
+        }
+    ],
+    "explanation": "Copilot checks a stored fact's citations and judges whether it still applies. Because that is a judgment rather than a guarantee enforced by the system, a stored fact should not be relied on as a rule that will always be followed. To provide instructions consistently, the docs say to use custom instructions, such as `.github/copilot-instructions.md`.\n\n**Why not the other options:**\n- **Re-ask to upvote** - Upvoting only makes a memory more likely to be sent; it is still applied by judgment.\n- **Longer expiry** - The memory is not missing; it is simply not guaranteed to be followed.\n- **Delete and relearn** - This removes a correct fact and gives no stronger guarantee.\n\n**Source:** [About GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)",
+    "category": "Manage memory, state, and execution"
+}

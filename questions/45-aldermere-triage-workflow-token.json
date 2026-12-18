@@ -1,0 +1,32 @@
+{
+    "id": "gh600-s1-45-triage-workflow-token",
+    "question": "Based on the case study, how should Aldermere change the `nightly-triage` workflow shown on the extra tab so that it meets the security requirements?\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Add id-token: write so that the workflow can authenticate to Copilot through OpenID Connect and drop the stored token.",
+            "correct": false
+        },
+        {
+            "text": "Authenticate with GITHUB_TOKEN, grant contents: read, issues: write and copilot-requests: write, and confirm the Copilot CLI billing policy is on.",
+            "correct": true
+        },
+        {
+            "text": "Keep the personal access token, but have a current engineer re-create it under a service account and rotate it every 90 days.",
+            "correct": false
+        },
+        {
+            "text": "Keep permissions: write-all and add copilot-requests: write so the workflow no longer needs a personal access token or secrets.",
+            "correct": false
+        }
+    ],
+    "explanation": "In an organization-owned repository, using `GITHUB_TOKEN` is the recommended approach for automations: each run gets a short-lived, scoped token, so no long-lived credential has to be stored, owned by an individual or rotated. The workflow must grant `copilot-requests: write` and, because usage is billed to the organization, the **Allow use of Copilot CLI billed to the organization** policy must be enabled (it is on by default where Copilot CLI is on). Granting only `contents: read` and `issues: write` besides that follows least privilege.\n\n**Why not the other options:**\n- **Rotate the PAT** - It stays a long-lived credential tied to a person, which is the operational risk the docs call out.\n- **Keep write-all** - It removes the PAT but breaks the least-privilege requirement.\n- **`id-token: write`** - It only lets a job request an OIDC token for external services and does not authenticate Copilot requests.\n\n**Source:** [Using Copilot CLI in GitHub Actions with GITHUB_TOKEN](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions) · [Copilot CLI in GitHub Actions](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions)",
+    "caseStudy": "scenarios/case_study_aldermere_payments.json",
+    "tabs": [
+        {
+            "title": "nightly-triage.yml",
+            "type": "markdown",
+            "content": "```yaml\nname: nightly-triage\non:\n  schedule:\n    - cron: \"0 2 * * *\"\n\npermissions: write-all\n\njobs:\n  triage:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm install -g @github/copilot\n      - name: Label open issues\n        run: copilot -p \"Label each open issue by component\" -s --allow-tool='shell(gh issue list:*)' --allow-tool='shell(gh issue edit:*)'\n        env:\n          GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}\n```"
+        }
+    ],
+    "category": "Implement tool use and environment interaction"
+}

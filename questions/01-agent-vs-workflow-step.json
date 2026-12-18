@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-01-agent-vs-workflow-step",
+    "question": "You have a repository with a release pipeline that runs on GitHub Actions. The team wants to bring Copilot into the pipeline for exactly one step and keep every other step as an ordinary, deterministic workflow step.\n\nYou need to choose the step that benefits most from an agent's ability to reason about context.\n\nWhich step should you hand to an agent?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Investigate a failed integration-test run, read the logs, and propose a fix as a pull request.",
+            "correct": true
+        },
+        {
+            "text": "Upload the coverage report as a workflow artifact and keep it for 30 days of retention.",
+            "correct": false
+        },
+        {
+            "text": "Run the unit test suite and fail the job when any test returns a non-zero exit code.",
+            "correct": false
+        },
+        {
+            "text": "Publish the built package to the registry using the version that is already set in package.json.",
+            "correct": false
+        }
+    ],
+    "explanation": "Agentic workflows use coding agents to understand context, evaluate decisions and propose actions, and the docs list investigating CI failures and suggesting fixes among their typical uses. The output is a reviewable pull request, so a human still controls the merge.\n\n**Why not the other options:**\n- **Run the unit tests** - The outcome is fully defined by an exit code. A plain workflow step does this the same way every time, at lower cost.\n- **Publish the package** - A release action with a fixed input should be repeatable and auditable, not subject to model judgment.\n- **Upload the coverage report** - This is a fixed artifact action with no decision to make.\n\n**Source:** [GitHub Agentic Workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows)",
+    "category": "Prepare agent architecture and SDLC processes"
+}

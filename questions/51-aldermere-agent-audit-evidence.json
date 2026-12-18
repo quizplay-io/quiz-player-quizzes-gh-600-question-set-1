@@ -1,0 +1,26 @@
+{
+    "id": "gh600-s1-51-agent-audit-evidence",
+    "type": "multi",
+    "question": "Based on the case study, which two actions meet requirement 7 and resolve Problem 4?\n\nWhich two actions should you take?\n\nEach correct answer presents part of the solution. Select two.",
+    "options": [
+        {
+            "text": "Stream the audit log to a SIEM platform so that events are kept beyond 180 days.",
+            "correct": true
+        },
+        {
+            "text": "Rely on the enterprise audit log alone, because it keeps agent events for a year.",
+            "correct": false
+        },
+        {
+            "text": "Search the audit log for action:copilot, which lists every agent-initiated event.",
+            "correct": false
+        },
+        {
+            "text": "Filter the enterprise audit log with actor:Copilot and use the user and agent_session_id fields.",
+            "correct": true
+        }
+    ],
+    "explanation": "Agent activity is found with the `actor:Copilot` filter, and each agentic event carries `actor_is_agent`, `agent_session_id` and `user` (the person who initiated the event). That meets the traceability need. The audit log retains events only for the last 180 days, and the docs recommend streaming it to a SIEM platform for long-term history, which is how Aldermere can reach 12 months.\n\n**Why not the other options:**\n- **`action:copilot`** - That term lists events related to the Copilot plan and policies; agent activity uses `actor:Copilot`.\n- **Audit log alone** - Retention is 180 days, not a year, which is exactly why the auditor's nine-month-old request could not be met.\n\n**Source:** [Audit log events for agents](https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events) · [Reviewing audit logs for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs)",
+    "caseStudy": "scenarios/case_study_aldermere_payments.json",
+    "category": "Orchestrate multi-agent coordination"
+}

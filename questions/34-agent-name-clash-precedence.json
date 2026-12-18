@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-34-agent-name-clash-precedence",
+    "question": "You have an enterprise where an enterprise-level custom agent, an organization-level custom agent and a repository-level custom agent all have the file name `code-reviewer.agent.md`. A developer starts a Copilot cloud agent task in that repository and selects `code-reviewer`.\n\nYou need to determine which definition is used.\n\nWhich definition is used?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "The repository-level agent, because the lowest-level definition overrides the others.",
+            "correct": true
+        },
+        {
+            "text": "The enterprise-level agent, because the highest level in the hierarchy always wins.",
+            "correct": false
+        },
+        {
+            "text": "The organization-level agent, because it sits between the other two levels of the hierarchy.",
+            "correct": false
+        },
+        {
+            "text": "None of them; a name clash disables the agent until two of the definitions are renamed.",
+            "correct": false
+        }
+    ],
+    "explanation": "The file name (minus `.agent.md`) is used for deduplication between levels, and the lowest-level configuration takes precedence. A repository agent therefore overrides an organization agent, which overrides an enterprise agent. Profiles are also versioned by the Git commit SHA of the file, and the agent is instantiated from the latest version for that repository and branch.\n\n**Why not the other options:**\n- **Enterprise wins** - It is the opposite; the most specific (lowest) level overrides.\n- **Organization wins** - It overrides only the enterprise level.\n- **Disabled on clash** - Name clashes are resolved by precedence, not by disabling the agent.\n\n**Source:** [Custom agents configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration)",
+    "category": "Orchestrate multi-agent coordination"
+}

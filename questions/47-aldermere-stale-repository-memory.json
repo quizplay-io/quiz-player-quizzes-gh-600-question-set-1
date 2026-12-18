@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-47-stale-repository-memory",
+    "question": "Based on the case study, what should Aldermere do about Problem 3, so that Copilot stops recommending `LedgerClientV1` and the V2 convention is applied consistently from now on?\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Post a thumbs-down comment on the old pull request so that the memory is deleted immediately.",
+            "correct": false
+        },
+        {
+            "text": "Wait 90 days for the memory to expire, because retrieving it in the meantime does not extend its life, and correct suggestions by hand.",
+            "correct": false
+        },
+        {
+            "text": "Delete the stale fact in the repository's Copilot Memory settings and add the V2 rule to .github/copilot-instructions.md.",
+            "correct": true
+        },
+        {
+            "text": "Turn off Copilot Memory for the whole organization because individual facts cannot be removed one by one.",
+            "correct": false
+        }
+    ],
+    "explanation": "If Copilot has used a memory you do not want it to use again, you should explicitly delete it from the repository settings; people with write access who are eligible to use repository memories can do this. Memories are validated by Copilot's judgment and are not a guarantee, so a convention that must always be followed belongs in custom instructions such as `.github/copilot-instructions.md`.\n\n**Why not the other options:**\n- **Wait 90 days** - The stale advice continues until then; an upvote could even extend the life of the fact.\n- **Turn off Memory** - Individual memories can be viewed and deleted, so disabling the whole feature is unnecessary and loses useful facts.\n- **Thumbs-down comment** - Downvotes are carried out by Copilot's own voting; a memory downvoted past a threshold stops being used but is only deleted after a period of disuse.\n\n**Source:** [About GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)",
+    "caseStudy": "scenarios/case_study_aldermere_payments.json",
+    "category": "Manage memory, state, and execution"
+}

@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-16-github-mcp-broaden-access",
+    "question": "You have a repository where the Copilot cloud agent uses the built-in GitHub MCP server, which can read only the current repository. The agent must also read issues in a second private repository named shared-contracts.\n\nYou need to grant the access while keeping it read-only and as narrow as possible.\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Give the Copilot cloud agent write access to shared-contracts in the repository collaborator settings.",
+            "correct": false
+        },
+        {
+            "text": "Add a github-mcp-server entry that uses the /readonly endpoint with a fine-grained PAT stored as an Agents secret.",
+            "correct": true
+        },
+        {
+            "text": "Set tools to [\"*\"] on the built-in GitHub server entry so its default token covers other repositories.",
+            "correct": false
+        },
+        {
+            "text": "Add api.githubcopilot.com to the enterprise allowedMcpServers list so the default token can read other repositories.",
+            "correct": false
+        }
+    ],
+    "explanation": "The built-in GitHub MCP server uses a specially scoped token with read-only access to the current repository only. To go beyond that, add your own server entry in the repository MCP configuration: use `https://api.githubcopilot.com/mcp/readonly`, authenticate with a fine-grained PAT limited to read-only access on the specific repositories, and store it as an Agents secret named `COPILOT_MCP_GITHUB_PERSONAL_ACCESS_TOKEN`.\n\n**Why not the other options:**\n- **Collaborator write access** - It is not how the cloud agent reads other repositories, and it grants write access where read is required.\n- **tools: [\"*\"]** - The `tools` list chooses which tools are enabled; it does not widen the token's repository scope.\n- **Enterprise allowlist entry** - An allowlist decides which servers may run; it does not change what a token can read.\n\n**Source:** [Configure MCP servers for your repository](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers)",
+    "category": "Implement tool use and environment interaction"
+}

@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-05-agent-output-inspectable-artifacts",
+    "type": "multi",
+    "question": "You have an enterprise repository where the Copilot cloud agent opens pull requests for assigned issues. Compliance wants the agent's work to be inspectable in the same tools reviewers already use for human contributors.\n\nYou need to identify which two built-in behaviors of the cloud agent provide this.\n\nWhich two behaviors should you identify?\n\nEach correct answer presents part of the solution. Select two.",
+    "options": [
+        {
+            "text": "Session logs are deleted automatically after the pull request is merged to limit data retention.",
+            "correct": false
+        },
+        {
+            "text": "The agent opens a draft pull request that a human must review and merge.",
+            "correct": true
+        },
+        {
+            "text": "Each agent commit message includes a link to the session logs that explain the change.",
+            "correct": true
+        },
+        {
+            "text": "Agent commits are recorded under the requester's own identity so that no new author appears.",
+            "correct": false
+        }
+    ],
+    "explanation": "The docs describe the cloud agent as auditable and traceable: commits are authored by Copilot with the requester as co-author, are signed, and link to the session logs. Its pull requests are drafts that must be reviewed and merged by a person, because the agent cannot mark them ready, approve or merge.\n\n**Why not the other options:**\n- **Commits under the requester's identity** - Commits are authored by Copilot with the requester listed as co-author, which makes agent-written code easy to identify.\n- **Logs deleted after merge** - Nothing in the docs does this; cloud agent sessions can be archived but not deleted.\n\n**Source:** [Risks and mitigations for GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations) · [Managing agent sessions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents)",
+    "category": "Prepare agent architecture and SDLC processes"
+}

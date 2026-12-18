@@ -1,0 +1,26 @@
+{
+    "id": "gh600-s1-49-scanning-and-config-protection",
+    "type": "multi",
+    "question": "Based on the case study, which two repository protections meet requirements 5 and 6, which say that agent configuration changes need security review and agent pull requests must pass code scanning?\n\nWhich two protections should you implement?\n\nEach correct answer presents part of the solution. Select two.",
+    "options": [
+        {
+            "text": "Add CODEOWNERS entries for agent, MCP and hook configuration files and enable Require review from Code Owners.",
+            "correct": true
+        },
+        {
+            "text": "Add a ruleset rule that requires code scanning results for the repositories where agents work.",
+            "correct": true
+        },
+        {
+            "text": "Allow Actions workflows to run automatically on Copilot pushes so that scans start without approval.",
+            "correct": false
+        },
+        {
+            "text": "Disable the agent's built-in validation tools so that code scanning results are not duplicated.",
+            "correct": false
+        }
+    ],
+    "explanation": "The enterprise guardrails tutorial recommends two things: consider additional ruleset rules in repositories where agents operate, such as requiring code scanning results, and protect important Copilot and MCP configuration files with a `CODEOWNERS` file plus the **Require review from Code Owners** rule so that edits need approval from specific teams. Copilot is subject to rulesets just like human developers.\n\n**Why not the other options:**\n- **Disable validation tools** - Those tools are built-in signals; turning them off removes information rather than adding an enforced gate.\n- **Run workflows automatically** - By default workflows wait for a user with write access to approve them. Skipping that lets unreviewed agent code reach secrets and write access, which the docs warn about.\n\n**Source:** [Building a secure cloud environment for agents in your enterprise](https://docs.github.com/en/copilot/tutorials/cloud-agent/build-guardrails) · [Risks and mitigations for GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)",
+    "caseStudy": "scenarios/case_study_aldermere_payments.json",
+    "category": "Perform evaluation, error analysis, and tuning"
+}

@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-52-production-deploy-approval",
+    "question": "Based on the case study, how should the `infra-live` deployment workflow meet requirement 4, which says production deployments must be approved by someone other than the person who triggered them?\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Turn off Require approval for workflow runs so that deployments start as soon as Copilot pushes code.",
+            "correct": false
+        },
+        {
+            "text": "Create a production environment with required reviewers and Prevent self-reviews, and reference it in the deploy job.",
+            "correct": true
+        },
+        {
+            "text": "Require the cloud agent to approve each deployment pull request before the deployment job can run at all.",
+            "correct": false
+        },
+        {
+            "text": "Add a one-minute wait timer to the production environment so that someone has time to cancel the run.",
+            "correct": false
+        }
+    ],
+    "explanation": "Environment protection rules gate jobs that reference the environment. Required reviewers (up to six users or teams) must approve the job before it proceeds, and one approval is enough. Enabling **Prevent self-reviews** means the user who initiated the deployment cannot approve it, so a second person is always involved. Environment secrets are also unavailable to the job until a reviewer approves.\n\n**Why not the other options:**\n- **Wait timer** - It only delays the job; nobody has to approve it.\n- **Agent approval** - The cloud agent cannot approve or merge pull requests, and a pull request approval is not an environment approval.\n- **Turn off workflow approval** - It removes a human gate for Copilot's pushes, the opposite of the requirement.\n\n**Source:** [Deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)",
+    "caseStudy": "scenarios/case_study_aldermere_payments.json",
+    "category": "Implement guardrails and accountability"
+}

@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-50-overlapping-agent-edits",
+    "question": "Based on the case study, what is the best way for Aldermere to prevent Problem 2 from recurring without slowing routine work?\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Give each session a non-overlapping scope, run only independent tickets in parallel and sequence those that share a file.",
+            "correct": true
+        },
+        {
+            "text": "Let both sessions finish and rely on the last pull request that is merged to overwrite the other one.",
+            "correct": false
+        },
+        {
+            "text": "Stop running agents in parallel on `ledger-service` and queue every ticket through a single agent from now on.",
+            "correct": false
+        },
+        {
+            "text": "Add an Actions concurrency group with cancel-in-progress so that the later session cancels the earlier one every time.",
+            "correct": false
+        }
+    ],
+    "explanation": "Parallel work pays off when the tasks are independent, the boundaries are clear and the cost of coordinating results is lower than the time saved. Both sessions here touched `rounding.ts`, so the tasks were not independent. Defining non-overlapping scopes (or sequencing dependent tickets) removes the conflict while still letting independent tickets run in parallel, and each result still goes through normal pull request review.\n\n**Why not the other options:**\n- **Cancel the earlier session** - It throws away legitimate work and does not clarify who owns the file.\n- **One agent for everything** - It removes the conflict but defeats requirement 8, which allows parallel work on independent tickets.\n- **Last merge overwrites** - That silently loses changes and produces the contradictory output that review is meant to catch.\n\n**Source:** [Delegating and parallelizing work with agents](https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents) · [Designing Agent Architecture and SDLC Integration (Microsoft Learn, for the conflict-resolution concepts)](https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/)",
+    "caseStudy": "scenarios/case_study_aldermere_payments.json",
+    "category": "Orchestrate multi-agent coordination"
+}

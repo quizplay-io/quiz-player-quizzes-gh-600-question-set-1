@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-14-stuck-session-retry",
+    "question": "You have a repository whose Copilot cloud agent sessions run on GitHub Actions. An issue was assigned to Copilot more than an hour ago. The session log shows no progress, and the Actions-based session has timed out.\n\nYou need to get the work restarted.\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Unassign the issue from Copilot, then assign it to Copilot again.",
+            "correct": true
+        },
+        {
+            "text": "Click Approve and run workflows in the pull request merge box.",
+            "correct": false
+        },
+        {
+            "text": "Delete the timed-out session from the agents panel, which restarts the task.",
+            "correct": false
+        },
+        {
+            "text": "Comment @copilot on the issue with the same text to resume the session.",
+            "correct": false
+        }
+    ],
+    "explanation": "A session that runs on GitHub Actions and stays stuck times out after one hour. The documented retry is to unassign the issue and then reassign it to Copilot. (If Copilot got stuck while responding to a comment on a pull request, adding the same comment again is the fix.)\n\n**Why not the other options:**\n- **Approve and run workflows** - That button lets CI workflows run on Copilot's pushes; it does not restart a session.\n- **Delete the session** - Cloud agent sessions can be archived but not deleted, and archiving does not restart work.\n- **Comment @copilot on the issue** - The comment remedy applies to a stuck response on a pull request, not to an issue assignment that timed out.\n\n**Source:** [Troubleshooting GitHub Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent)",
+    "category": "Implement tool use and environment interaction"
+}

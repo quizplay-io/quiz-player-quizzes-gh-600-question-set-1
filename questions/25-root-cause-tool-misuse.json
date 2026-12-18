@@ -1,0 +1,36 @@
+{
+    "id": "gh600-s1-25-root-cause-tool-misuse",
+    "question": "You have a repository MCP configuration that gives the Copilot cloud agent every tool of a ticket server (exhibit 1). The task was to summarize open tickets. The abridged session log (exhibit 2) shows two tickets were deleted.\n\nYou need to classify the failure and tune the setup so that it cannot recur.\n\nWhat should you do?\n\nSelect only one answer.",
+    "exhibits": [
+        {
+            "title": "Repository MCP configuration",
+            "type": "markdown",
+            "content": "```json\n{\n  \"mcpServers\": {\n    \"tickets\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.tickets.example/mcp\",\n      \"tools\": [\"*\"]\n    }\n  }\n}\n```"
+        },
+        {
+            "title": "Session log (abridged)",
+            "type": "markdown",
+            "content": "```text\ntool call  tickets/list_open       -> 25 results\ntool call  tickets/delete_ticket   id=OPS-88 -> ok\ntool call  tickets/delete_ticket   id=OPS-91 -> ok\nfinal      Summary posted and duplicate tickets removed.\n```"
+        }
+    ],
+    "options": [
+        {
+            "text": "Increase the session timeout so that the agent has time to confirm each deletion.",
+            "correct": false
+        },
+        {
+            "text": "Turn on Copilot Memory so that the agent remembers not to delete tickets.",
+            "correct": false
+        },
+        {
+            "text": "Add a sentence to the issue asking the agent to be careful with delete operations.",
+            "correct": false
+        },
+        {
+            "text": "Replace `tools: [\"*\"]` with an explicit list of the read-only tools the task needs.",
+            "correct": true
+        }
+    ],
+    "explanation": "The agent chose a tool the task never needed because the configuration made it available. This is tool misuse enabled by overly broad tool access. The cloud agent uses configured MCP tools autonomously and does not ask for approval first, so the docs strongly recommend allowlisting specific, preferably read-only, tools in the `tools` array.\n\n**Why not the other options:**\n- **Ask in the issue** - A prompt is guidance, not enforcement, and the agent already had the tool.\n- **Copilot Memory** - Memory is judged by the model and is not a permission boundary.\n- **Longer timeout** - The agent runs without approval prompts, so more time confirms nothing.\n\n**Source:** [Configure MCP servers for your repository](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers) · [Model Context Protocol (MCP)](https://docs.github.com/en/copilot/concepts/customizations/mcp)",
+    "category": "Perform evaluation, error analysis, and tuning"
+}

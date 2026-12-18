@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-30-fleet-parallel-subagents",
+    "question": "You are using Copilot CLI in a repository with three independent services. You must upgrade the logging library in each service. The changes do not depend on each other, and you want the main session's context to stay focused. You accept that more AI credits may be used.\n\nYou need to run the three upgrades in parallel.\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Use /compact after each service so that a single agent can finish the work faster.",
+            "correct": false
+        },
+        {
+            "text": "Start Autopilot mode and let one agent upgrade the services one after another.",
+            "correct": false
+        },
+        {
+            "text": "Run /plan once and approve the plan, which executes every task in parallel automatically.",
+            "correct": false
+        },
+        {
+            "text": "Enter /fleet so that the main agent acts as orchestrator and runs subagents in parallel.",
+            "correct": true
+        }
+    ],
+    "explanation": "With `/fleet`, the main agent analyzes the prompt, decides whether it can be divided into subtasks, and if so acts as orchestrator, running subagents in parallel where it can. Each subagent has its own context window, which keeps the main session focused. Parallel work pays off when tasks are independent with clear boundaries, and because every agent calls the model separately, `/fleet` can consume more AI credits.\n\n**Why not the other options:**\n- **/compact** - It summarizes history to free context; it does not create parallel workers.\n- **Autopilot with one agent** - Autopilot continues without prompts but remains a single agent working sequentially.\n- **/plan** - Planning clarifies the breakdown and dependencies, but it does not itself run work in parallel.\n\n**Source:** [Delegating and parallelizing work with agents](https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents)",
+    "category": "Orchestrate multi-agent coordination"
+}

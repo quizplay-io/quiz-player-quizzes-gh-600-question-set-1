@@ -1,0 +1,46 @@
+{
+    "id": "gh600-s1-22-artifact-handoff-fill",
+    "type": "fill-blank",
+    "question": "You have a workflow in which a `plan` job produces `plan.json` and an `implement` job must consume it. The plan must persist after the first job ends, so that the second job can use the same file.\n\nYou need to complete the workflow in the exhibit.\n\nTo answer, select the appropriate option for each blank in the exhibit.",
+    "exhibits": [
+        {
+            "title": "agent-pipeline.yml",
+            "type": "markdown",
+            "content": "```yaml\njobs:\n  plan:\n    runs-on: ubuntu-latest\n    steps:\n      - run: ./scripts/make-plan.sh > plan.json\n      - uses: actions/upload-artifact@v4\n        with:\n          name: plan\n          path: plan.json\n\n  implement:\n    needs: [1]\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/[2]@v4\n        with:\n          name: [3]\n      - run: ./scripts/apply-plan.sh plan.json\n```"
+        }
+    ],
+    "blanks": [
+        {
+            "id": "b1",
+            "label": "Value for [1]",
+            "options": [
+                "plan.json",
+                "plan",
+                "upload-artifact"
+            ],
+            "correctIndex": 1
+        },
+        {
+            "id": "b2",
+            "label": "Value for [2]",
+            "options": [
+                "cache",
+                "upload-artifact",
+                "download-artifact"
+            ],
+            "correctIndex": 2
+        },
+        {
+            "id": "b3",
+            "label": "Value for [3]",
+            "options": [
+                "implement",
+                "plan",
+                "plan.json"
+            ],
+            "correctIndex": 1
+        }
+    ],
+    "explanation": "- **[1] `plan`** - `needs` takes a job ID. It makes `implement` wait for `plan` to finish successfully, so the artifact exists.\n- **[2] `download-artifact`** - `actions/upload-artifact` stores data that persists after a job ends, and `actions/download-artifact` retrieves it in a later job.\n- **[3] `plan`** - The artifact is addressed by the `name` it was uploaded with, not by the file name inside it. By default the artifact is downloaded into the workspace directory the step runs in.\n\nRecording agent output (plans, reports, progress) as artifacts gives later jobs, and later humans, a durable record.\n\n**Source:** [Store and share data with workflow artifacts](https://docs.github.com/en/actions/tutorials/store-and-share-data)",
+    "category": "Manage memory, state, and execution"
+}

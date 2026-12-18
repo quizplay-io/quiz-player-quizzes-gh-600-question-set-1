@@ -1,0 +1,21 @@
+{
+    "id": "gh600-s1-04-autopilot-plan-then-run-order",
+    "type": "ordering",
+    "question": "You have a task with a clear outcome that you want Copilot CLI to complete mostly unattended, but you want to approve the approach first.\n\nYou need to follow the documented workflow for combining Plan mode and Autopilot mode.\n\nMove the appropriate actions to the answer area and arrange them in the correct order.",
+    "items": [
+        "Monitor progress and interrupt the agent if it takes an unsuitable approach.",
+        "State the goal, the constraints, and how the finished work will be validated.",
+        "Review the resulting changes and run the checks you would run for any code change.",
+        "Switch to Autopilot mode once the plan meets your requirements.",
+        "Use Plan mode to develop an implementation plan and review it."
+    ],
+    "correctOrder": [
+        "State the goal, the constraints, and how the finished work will be validated.",
+        "Use Plan mode to develop an implementation plan and review it.",
+        "Switch to Autopilot mode once the plan meets your requirements.",
+        "Monitor progress and interrupt the agent if it takes an unsuitable approach.",
+        "Review the resulting changes and run the checks you would run for any code change."
+    ],
+    "explanation": "1. **State the goal, constraints and validation** - The agent needs a clear outcome to work towards.\n2. **Plan mode** - Researching and drafting the plan comes before any implementation, so the approach can be reviewed.\n3. **Switch to Autopilot** - Only once the plan meets your requirements does the agent work through successive steps without waiting for input.\n4. **Monitor and interrupt** - Autopilot does not grant extra permissions and stopping it does not undo changes, so watch long tasks.\n5. **Review and run checks** - You remain responsible for the work the agent did.\n\n**Source:** [Allowing GitHub Copilot to work autonomously](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/autopilot)",
+    "category": "Prepare agent architecture and SDLC processes"
+}

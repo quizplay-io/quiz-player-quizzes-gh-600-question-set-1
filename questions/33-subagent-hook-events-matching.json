@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-33-subagent-hook-events-matching",
+    "type": "matching",
+    "question": "You are designing hooks that record handoffs between a parent agent and its subagents, and that react when a tool call fails. Copilot hooks fire on defined events.\n\nYou need to match each behavior to the hook event that provides it.\n\nTo answer, match each item on the left to the correct target on the right. Each target is used once.",
+    "sourceItems": [
+        "Fires when a subagent is spawned; it can prepend extra context to the subagent's prompt but cannot block it.",
+        "Fires when a subagent completes, before its result returns to the parent; it can block and force continuation.",
+        "Fires when the main agent finishes a turn; it can block and force another turn.",
+        "Fires after a tool call fails; it can supply recovery guidance to the agent."
+    ],
+    "targetSlots": [
+        "agentStop",
+        "postToolUseFailure",
+        "subagentStart",
+        "subagentStop"
+    ],
+    "correctMapping": [
+        2,
+        3,
+        0,
+        1
+    ],
+    "explanation": "- **`subagentStart`** - Runs before the subagent runs. Its `additionalContext` is prepended to the subagent's first message, but it cannot stop creation.\n- **`subagentStop`** - Fires on normal completion, before results go back to the parent, and carries `agentId`, `agentName` and the full `response`.\n- **`agentStop`** - Fires for the main agent's turn; `decision: \"block\"` forces another turn.\n- **`postToolUseFailure`** - Fires after a tool fails; exit code 2 for command hooks appends the output as `additionalContext`.\n\nNote that the built-in `general-purpose` agent does not emit the subagent events.\n\n**Source:** [GitHub Copilot hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference)",
+    "category": "Orchestrate multi-agent coordination"
+}

@@ -1,0 +1,31 @@
+{
+    "id": "gh600-s1-12-setup-steps-job-name",
+    "question": "You have a repository whose default branch contains the workflow file in the exhibit. Copilot cloud agent sessions that run on GitHub Actions still spend several minutes installing dependencies themselves, and the Node.js setup never appears in the session logs.\n\nYou need to make Copilot run the setup steps before it starts work.\n\nWhat should you do?\n\nSelect only one answer.",
+    "exhibits": [
+        {
+            "title": ".github/workflows/copilot-setup-steps.yml",
+            "type": "markdown",
+            "content": "```yaml\nname: \"Copilot Setup Steps\"\non:\n  workflow_dispatch:\n\njobs:\n  setup-environment:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n```"
+        }
+    ],
+    "options": [
+        {
+            "text": "Rename the job from `setup-environment` to `copilot-setup-steps`.",
+            "correct": true
+        },
+        {
+            "text": "Add a schedule trigger so the workflow runs before every agent session.",
+            "correct": false
+        },
+        {
+            "text": "Move the file to .github/copilot/copilot-setup-steps.yml.",
+            "correct": false
+        },
+        {
+            "text": "Change the job permissions to `contents: write` so Copilot can run the steps.",
+            "correct": false
+        }
+    ],
+    "explanation": "A `copilot-setup-steps.yml` file looks like a normal workflow but must contain a single job named `copilot-setup-steps`; the docs state that Copilot will not pick up the job under any other name. The file must be at `.github/workflows/copilot-setup-steps.yml` and present on the default branch, which is already true here.\n\n**Why not the other options:**\n- **Move the file** - The required location is `.github/workflows/`, which is where the file already is.\n- **Add a schedule trigger** - Copilot runs the job itself when it starts work; the triggers only help you validate the file.\n- **`contents: write`** - Permissions are not the problem, and the docs advise the lowest permissions the steps need (`contents: read` to clone the repository).\n\n**Source:** [Configure the development environment for agents on GitHub Actions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment)",
+    "category": "Implement tool use and environment interaction"
+}

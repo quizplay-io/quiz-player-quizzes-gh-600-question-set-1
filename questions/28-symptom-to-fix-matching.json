@@ -1,0 +1,28 @@
+{
+    "id": "gh600-s1-28-symptom-to-fix-matching",
+    "type": "matching",
+    "question": "You support teams that use the Copilot cloud agent. Each of the following symptoms has a documented remedy.\n\nYou need to match each symptom to the correct remedy.\n\nTo answer, match each item on the left to the correct target on the right. Each target is used once.",
+    "sourceItems": [
+        "After Copilot pushes commits to its pull request, no CI checks start.",
+        "An @copilot comment on a pull request that was merged yesterday gets no reaction.",
+        "Copilot is missing from the Assignees list although you have a paid Copilot plan.",
+        "A screenshot attached to the issue is not reflected in the agent's work.",
+        "The pull request body shows a warning that names a blocked host and the command that used it."
+    ],
+    "targetSlots": [
+        "Add the host to the firewall's custom allowlist",
+        "Open a new task, because Copilot ignores merged and closed pull requests",
+        "Re-attach an image smaller than 3.00 MiB",
+        "Click Approve and run workflows in the merge box",
+        "Check that the cloud agent is enabled for the repository"
+    ],
+    "correctMapping": [
+        3,
+        1,
+        4,
+        2,
+        0
+    ],
+    "explanation": "- **Checks not starting** - By default Actions workflows do not run on Copilot's pushes until someone with write access clicks **Approve and run workflows**.\n- **No response on a merged pull request** - Copilot responds only to mentions in open pull requests.\n- **Not in Assignees** - A paid plan is necessary but not enough; the cloud agent must also be enabled for the repository by the organization or enterprise, or in your own settings for a personal repository.\n- **Screenshot ignored** - The maximum image size is 3.00 MiB; larger images are removed from the request.\n- **Firewall warning** - The firewall blocked a host; add it to the custom allowlist if the access is legitimate.\n\n**Source:** [Troubleshooting GitHub Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent)",
+    "category": "Perform evaluation, error analysis, and tuning"
+}

@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-39-fork-pr-token-downgrade",
+    "question": "You have a public repository. A workflow triggered by `pull_request` declares `permissions: pull-requests: write` so that it can comment on pull requests. It works for branches in the repository, but when a contributor opens a pull request from a fork the comment step fails with a permissions error. Repository settings are at their defaults.\n\nYou need to explain the behavior.\n\nWhich explanation is correct?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "The permissions key is ignored for forks, so the organization's default write token is used for the run.",
+            "correct": false
+        },
+        {
+            "text": "GitHub does not create a GITHUB_TOKEN at all for runs triggered by pull requests from forks, so every API call fails.",
+            "correct": false
+        },
+        {
+            "text": "Commenting from a fork requires id-token: write in addition to pull-requests: write in the workflow.",
+            "correct": false
+        },
+        {
+            "text": "Write permissions are downgraded to read-only for pull_request runs from forks of a public repository.",
+            "correct": true
+        }
+    ],
+    "explanation": "Token permissions are calculated in order: the enterprise, organization or repository default, then the workflow-level `permissions`, then the job-level `permissions`. Finally, if the run was triggered by a pull request event (other than `pull_request_target`) from a fork, and **Send write tokens to workflows from pull requests** is not selected, any write permission is changed to read-only. That setting exists only for private and internal repositories, so in a public repository fork runs always get a read-only token. You can add or remove read permissions for forks but typically cannot grant write.\n\n**Why not the other options:**\n- **No token for forks** - A token is created; it is simply read-only.\n- **`permissions` ignored** - The key is honored, but write cannot be granted to fork runs by default.\n- **`id-token: write`** - It only relates to OIDC tokens and does not change comment permissions.\n\nA `pull_request_target` workflow receives a read/write token even from a fork, which is why it needs careful review.\n\n**Source:** [Workflow syntax for GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)",
+    "category": "Implement guardrails and accountability"
+}

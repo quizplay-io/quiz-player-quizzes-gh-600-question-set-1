@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-19-memory-behavior-statements",
+    "type": "multi",
+    "question": "You are rolling out Copilot Memory to a team on Copilot Business. The security lead asks you to confirm how memory behaves before it is enabled.\n\nYou need to identify which two statements are accurate.\n\nWhich two statements are accurate?\n\nEach correct answer presents part of the solution. Select two.",
+    "options": [
+        {
+            "text": "User-level preferences are on by default for every licensed Copilot Business user.",
+            "correct": false
+        },
+        {
+            "text": "A memory in which a secret such as a token or key is detected is rejected and not stored.",
+            "correct": true
+        },
+        {
+            "text": "Repository-level facts are not copied to a fork when the repository is forked.",
+            "correct": true
+        },
+        {
+            "text": "Retrieving a memory in a session restarts its expiry timer.",
+            "correct": false
+        }
+    ],
+    "explanation": "Memories are checked for secrets, and any memory in which one is detected is rejected. Repository facts belong to one repository and are not pooled across an organization; forking does not copy stored memories to the fork (user-level preferences can still apply there).\n\n**Why not the other options:**\n- **Retrieval restarts the timer** - Only an upvote resets the expiry period; simply retrieving a memory does not.\n- **Preferences on by default for Business** - On Copilot Business and Enterprise, user-level preferences stay disabled until an organization or enterprise owner enables the policy (Pro, Pro+ and Max default to on).\n\n**Source:** [About GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)",
+    "category": "Manage memory, state, and execution"
+}

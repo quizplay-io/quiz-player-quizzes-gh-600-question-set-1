@@ -1,0 +1,25 @@
+{
+    "id": "gh600-s1-48-setup-step-failure-registry",
+    "question": "Based on the case study, what explains Problem 1, and what is the correct fix?\n\nWhat should you do?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "Store the registry token as an Actions secret and reference it from the install step of the setup job.",
+            "correct": false
+        },
+        {
+            "text": "The failed step made Copilot skip the remaining steps; store the token as an Agents secret and use it in the step.",
+            "correct": true
+        },
+        {
+            "text": "Increase timeout-minutes above 59 so that the install step has more time to finish its download.",
+            "correct": false
+        },
+        {
+            "text": "Move the install step out of copilot-setup-steps so that it runs after the agent has finished its work.",
+            "correct": false
+        }
+    ],
+    "explanation": "If a setup step returns a non-zero exit code, Copilot skips the remaining setup steps and begins work with the current state of its environment, which explains why the agent started without the dependencies and its tests failed. The cloud agent has no access to Actions secrets or variables, including in its setup steps. Only Agents secrets and variables are passed to it, and they are available to scripts, tools and `copilot-setup-steps.yml`.\n\n**Why not the other options:**\n- **Actions secret** - Copilot cannot access Actions secrets in its sessions or setup steps, which is why the token is reported as missing.\n- **Longer timeout** - The log shows an authentication error with exit code 1, not a timeout, and `timeout-minutes` has a maximum of 59 anyway.\n- **Run after the agent** - Setup steps exist to prepare the environment before the agent starts.\n\n**Source:** [Configure the development environment for agents on GitHub Actions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment) · [Configure secrets and variables for Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables) · [Building a secure cloud environment for agents in your enterprise](https://docs.github.com/en/copilot/tutorials/cloud-agent/build-guardrails)",
+    "caseStudy": "scenarios/case_study_aldermere_payments.json",
+    "category": "Perform evaluation, error analysis, and tuning"
+}

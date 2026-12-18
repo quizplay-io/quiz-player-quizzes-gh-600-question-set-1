@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b949e"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="0" y="0" width="800" height="6" fill="#2f81f7"/>
+
+  <!-- Title -->
+  <text x="40" y="48" fill="#f0f6fc" font-size="24" font-weight="700">Agent lifecycle on GitHub</text>
+  <text x="40" y="72" fill="#8b949e" font-size="13">From issue to merge, with guardrails and human approval gates</text>
+
+  <!-- Row 1 -->
+  <!-- Issue -->
+  <rect x="30" y="130" width="170" height="110" rx="10" fill="#0d1117" stroke="#2f81f7" stroke-width="2"/>
+  <text x="115" y="165" fill="#2f81f7" font-size="12" font-weight="700" text-anchor="middle">1  ISSUE</text>
+  <text x="115" y="188" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Scoped task</text>
+  <text x="115" y="208" fill="#8b949e" font-size="11" text-anchor="middle">problem, acceptance</text>
+  <text x="115" y="223" fill="#8b949e" font-size="11" text-anchor="middle">criteria, files to change</text>
+
+  <line x1="200" y1="185" x2="288" y2="185" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Plan -->
+  <rect x="290" y="130" width="170" height="110" rx="10" fill="#0d1117" stroke="#a371f7" stroke-width="2"/>
+  <text x="375" y="165" fill="#a371f7" font-size="12" font-weight="700" text-anchor="middle">2  PLAN</text>
+  <text x="375" y="188" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Structured plan</text>
+  <text x="375" y="208" fill="#8b949e" font-size="11" text-anchor="middle">read-only research,</text>
+  <text x="375" y="223" fill="#8b949e" font-size="11" text-anchor="middle">no edits yet</text>
+
+  <line x1="460" y1="185" x2="480" y2="185" stroke="#8b949e" stroke-width="2"/>
+
+  <!-- Gate 1: plan approval -->
+  <polygon points="500,160 524,185 500,210 476,185" fill="#2b2100" stroke="#d29922" stroke-width="2"/>
+  <text x="500" y="189" fill="#d29922" font-size="13" font-weight="700" text-anchor="middle">H</text>
+  <text x="500" y="228" fill="#d29922" font-size="10" font-weight="600" text-anchor="middle">PLAN</text>
+  <text x="500" y="240" fill="#d29922" font-size="10" font-weight="600" text-anchor="middle">APPROVED</text>
+  <line x1="524" y1="185" x2="548" y2="185" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Agent -->
+  <rect x="550" y="110" width="225" height="150" rx="10" fill="#0d1117" stroke="#a371f7" stroke-width="2"/>
+  <text x="662" y="140" fill="#a371f7" font-size="12" font-weight="700" text-anchor="middle">3  AGENT</text>
+  <text x="662" y="162" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Tools and MCP</text>
+  <text x="662" y="180" fill="#8b949e" font-size="11" text-anchor="middle">least-privilege token</text>
+  <rect x="562" y="198" width="64" height="44" rx="6" fill="#0f2417" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="594" y="216" fill="#3fb950" font-size="10" font-weight="700" text-anchor="middle">MCP</text>
+  <text x="594" y="230" fill="#8b949e" font-size="9" text-anchor="middle">allow list</text>
+  <rect x="632" y="198" width="64" height="44" rx="6" fill="#0f2417" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="664" y="216" fill="#3fb950" font-size="10" font-weight="700" text-anchor="middle">HOOKS</text>
+  <text x="664" y="230" fill="#8b949e" font-size="9" text-anchor="middle">preToolUse</text>
+  <rect x="702" y="198" width="64" height="44" rx="6" fill="#0f2417" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="734" y="216" fill="#3fb950" font-size="10" font-weight="700" text-anchor="middle">MEMORY</text>
+  <text x="734" y="230" fill="#8b949e" font-size="9" text-anchor="middle">+ instructions</text>
+
+  <!-- Connector row1 -> row2 -->
+  <path d="M662 260 V310 H115 V368" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="390" y="302" fill="#8b949e" font-size="11" text-anchor="middle">signed commits to one copilot/ branch, no direct push to main</text>
+
+  <!-- Row 2 -->
+  <!-- Branch / PR -->
+  <rect x="30" y="370" width="170" height="110" rx="10" fill="#0d1117" stroke="#2f81f7" stroke-width="2"/>
+  <text x="115" y="403" fill="#2f81f7" font-size="12" font-weight="700" text-anchor="middle">4  BRANCH AND PR</text>
+  <text x="115" y="426" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Draft pull request</text>
+  <text x="115" y="446" fill="#8b949e" font-size="11" text-anchor="middle">commits link to the</text>
+  <text x="115" y="461" fill="#8b949e" font-size="11" text-anchor="middle">agent session log</text>
+
+  <line x1="200" y1="425" x2="288" y2="425" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Checks -->
+  <rect x="290" y="370" width="170" height="110" rx="10" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="375" y="403" fill="#3fb950" font-size="12" font-weight="700" text-anchor="middle">5  CHECKS</text>
+  <text x="375" y="426" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Scans and CI</text>
+  <text x="375" y="446" fill="#8b949e" font-size="11" text-anchor="middle">CodeQL, secret scanning,</text>
+  <text x="375" y="461" fill="#8b949e" font-size="11" text-anchor="middle">workflows after approval</text>
+
+  <line x1="460" y1="425" x2="480" y2="425" stroke="#8b949e" stroke-width="2"/>
+
+  <!-- Gate 2: human review -->
+  <polygon points="500,400 524,425 500,450 476,425" fill="#2b2100" stroke="#d29922" stroke-width="2"/>
+  <text x="500" y="429" fill="#d29922" font-size="13" font-weight="700" text-anchor="middle">H</text>
+  <text x="500" y="468" fill="#d29922" font-size="10" font-weight="600" text-anchor="middle">HUMAN</text>
+  <text x="500" y="480" fill="#d29922" font-size="10" font-weight="600" text-anchor="middle">REVIEW</text>
+  <line x1="524" y1="425" x2="548" y2="425" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Merge -->
+  <rect x="550" y="370" width="225" height="110" rx="10" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="662" y="403" fill="#3fb950" font-size="12" font-weight="700" text-anchor="middle">6  MERGE</text>
+  <text x="662" y="426" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="middle">Merged by a person</text>
+  <text x="662" y="446" fill="#8b949e" font-size="11" text-anchor="middle">agent cannot approve or merge;</text>
+  <text x="662" y="461" fill="#8b949e" font-size="11" text-anchor="middle">environment reviewers for deploys</text>
+
+  <!-- Audit trail -->
+  <rect x="30" y="505" width="745" height="34" rx="8" fill="#0d1117" stroke="#2f81f7" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="402" y="527" fill="#2f81f7" font-size="12" font-weight="600" text-anchor="middle">Audit trail: session logs  |  actor:Copilot audit events  |  commit-to-session links</text>
+
+  <!-- Legend -->
+  <rect x="40" y="562" width="12" height="12" rx="2" fill="none" stroke="#2f81f7" stroke-width="2"/>
+  <text x="58" y="573" fill="#8b949e" font-size="11">Work item</text>
+  <rect x="140" y="562" width="12" height="12" rx="2" fill="none" stroke="#a371f7" stroke-width="2"/>
+  <text x="158" y="573" fill="#8b949e" font-size="11">Agent reasoning and action</text>
+  <rect x="320" y="562" width="12" height="12" rx="2" fill="none" stroke="#3fb950" stroke-width="2"/>
+  <text x="338" y="573" fill="#8b949e" font-size="11">Automated check or guardrail</text>
+  <polygon points="520,562 527,568 520,574 513,568" fill="#2b2100" stroke="#d29922" stroke-width="1.5"/>
+  <text x="536" y="573" fill="#8b949e" font-size="11">Human approval gate</text>
+  <text x="760" y="573" fill="#8b949e" font-size="11" text-anchor="end">GH-600</text>
+</svg>

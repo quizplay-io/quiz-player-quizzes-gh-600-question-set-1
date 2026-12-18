@@ -1,0 +1,24 @@
+{
+    "id": "gh600-s1-18-memory-expiry-lower-value",
+    "question": "You have an enterprise where Copilot Memory is enabled. The enterprise owner set the expiry period for repository-level facts to 120 days. An organization in that enterprise sets it to 45 days. Copilot stores a repository-level fact on day 0. The fact is retrieved every week, but Copilot never upvotes it.\n\nYou need to determine when the fact expires.\n\nAfter how many days does the fact expire?\n\nSelect only one answer.",
+    "options": [
+        {
+            "text": "After 120 days",
+            "correct": false
+        },
+        {
+            "text": "After 180 days",
+            "correct": false
+        },
+        {
+            "text": "After 90 days",
+            "correct": false
+        },
+        {
+            "text": "After 45 days",
+            "correct": true
+        }
+    ],
+    "explanation": "When an organization and its enterprise configure different expiry periods, the lower value is used, so the period is 45 days. The timer starts when the memory is created and resets only when Copilot upvotes the memory; simply retrieving it does not reset the period. Owners can set repository-fact expiry between 7 and 180 days.\n\n**Why not the other options:**\n- **90 days** - That is the default, which applies only when no owner has changed it.\n- **120 days** - That is the enterprise value; the organization's lower value wins.\n- **180 days** - That is the maximum configurable period, not the effective one here.\n\n**Source:** [About GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)",
+    "category": "Manage memory, state, and execution"
+}

@@ -1,0 +1,32 @@
+{
+    "id": "gh600-s1-13-setup-steps-honored-settings",
+    "type": "multi",
+    "question": "You have the `copilot-setup-steps` job in the exhibit. A teammate asks which of its settings Copilot will actually honor when a cloud agent session runs on GitHub Actions.\n\nYou need to identify the two settings that take effect.\n\nWhich two settings take effect?\n\nEach correct answer presents part of the solution. Select two.",
+    "exhibits": [
+        {
+            "title": ".github/workflows/copilot-setup-steps.yml (job excerpt)",
+            "type": "markdown",
+            "content": "```yaml\njobs:\n  copilot-setup-steps:\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    services:\n      postgres:\n        image: postgres:16\n        env:\n          POSTGRES_PASSWORD: example\n    strategy:\n      matrix:\n        node: [20, 22]\n    container: node:22\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n```"
+        }
+    ],
+    "options": [
+        {
+            "text": "timeout-minutes set to 45",
+            "correct": true
+        },
+        {
+            "text": "services with a PostgreSQL container",
+            "correct": true
+        },
+        {
+            "text": "strategy.matrix with two Node.js versions",
+            "correct": false
+        },
+        {
+            "text": "container set to node:22",
+            "correct": false
+        }
+    ],
+    "explanation": "In `copilot-setup-steps.yml` you can customize only `steps`, `permissions`, `runs-on`, `services`, `snapshot` and `timeout-minutes` (maximum value 59). Any other job setting is ignored. Here `timeout-minutes: 45` is within the limit and `services` is supported.\n\n**Why not the other options:**\n- **strategy.matrix** - Not one of the honored settings, so Copilot ignores it and runs the job once.\n- **container** - Also not on the list; changing the job container this way has no effect.\n\n**Source:** [Configure the development environment for agents on GitHub Actions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment)",
+    "category": "Implement tool use and environment interaction"
+}
